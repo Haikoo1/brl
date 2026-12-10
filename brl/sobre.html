@@ -7,25 +7,28 @@
     <title>Sobre | BRL</title>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#07080B">
     <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/brl.css">
     <script src="js/main.js" defer></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
+    <header class="topo escuro">
       <div class="container barra">
-        <a class="logo" href="index.html" aria-label="BRL, página inicial">BRL</a>
+        <a class="logo" href="index.html" aria-label="BRL, página inicial"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"></a>
         <button type="button" class="nav-botao" popovertarget="menu-principal">Menu
           <i aria-hidden="true"></i></button>
         <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
-          <ul class="menu">
+          <ul class="menu menu--esq">
             <li><a href="pilotos.html">Pilotos</a></li>
             <li><a href="campeonato.html">Campeonato</a></li>
             <li><a href="downloads.html">Downloads</a></li>
+          </ul>
+          <ul class="menu menu--dir">
             <li><a href="sobre.html" aria-current="page">Sobre<span class="aba-marca" aria-hidden="true"></span></a></li>
             <li><a href="contato.html">Contato</a></li>
           </ul>
@@ -33,7 +36,7 @@
       </div>
     </header>
     <main id="conteudo" tabindex="-1">
-      <section class="cabecalho-pagina cabecalho-pagina--pista">
+      <section class="cabecalho-pagina escuro cabecalho-pagina--pista">
         <div class="container">
           <h1>Sobre a BRL</h1>
           <p>Do rFactor 1 ao Assetto Corsa, conheça a liga que coloca só pilotos de verdade na disputa virtual.</p>
@@ -103,13 +106,14 @@
             <h2>Um projeto de curso</h2><p>Este site é um Trabalho de Conclusão de Curso do Técnico em
               Informática para Internet do CEPEF (Centro de Educação Profissional Ezequiel Ferreira Lima), em
               Campo Grande - MS, 2026. As páginas usam HTML, CSS, normalize.css e JavaScript, sem bibliotecas
-              de script, e se adaptam ao celular e ao computador.</p>
+              de script, e se adaptam ao celular e ao computador. O visualizador 3D da página Início é do
+              Sketchfab e só é carregado quando a pessoa clica para abri-lo.</p>
           </div>
         </div>
       </section>
       <section class="creditos">
         <div class="container">
-          <h2>Créditos das imagens</h2>
+          <h2>Créditos das imagens e do modelo 3D</h2>
           <ul>
             <li>logos/assetto-corsa.svg: Kunos Simulazioni,
               <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
@@ -224,25 +228,31 @@
               <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
               (adaptado: somente o traçado, em outra cor e espessura).
               <a href="https://commons.wikimedia.org/wiki/File:Watkins_Glen_International_Short_Circuit_2024.svg">Fonte</a></li>
+            <li>Modelo 3D SuperFormula 23 (Sketchfab): MattDoesBlender,
+              <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.
+              <a href="https://sketchfab.com/3d-models/superformula-23-377feadf8cdf4834adca7385731d2d51">Fonte</a></li>
           </ul>
         </div>
       </section>
     </main>
     <nav class="paginacao" aria-label="Página anterior e próxima">
-      <a class="paginacao-proxima" href="contato.html" rel="next">
-        <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
-          <strong>Contato</strong>
-          <em>Como entrar na liga</em></span>
-        <span class="pag-pista" aria-hidden="true"><img src="img/pistas/donington-park.svg" alt="" width="1413" height="900" loading="lazy" decoding="async"></span>
-        <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
-      </a>
-      <a class="paginacao-anterior" href="downloads.html" rel="prev"><span>Voltar para</span>
-        <strong>Downloads</strong></a>
+      <div class="container">
+        <a class="paginacao-anterior" href="downloads.html" rel="prev"><span class="pag-texto"><span class="pag-rotulo">Voltar
+              para</span>
+            <strong>Downloads</strong></span></a>
+        <a class="paginacao-proxima" href="contato.html" rel="next">
+          <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
+            <strong>Contato</strong>
+            <em>Como entrar na liga</em></span>
+          <span class="pag-pista" aria-hidden="true"><img src="img/pistas/donington-park.svg" alt="" width="1413" height="900" loading="lazy" decoding="async"></span>
+          <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+      </div>
     </nav>
-    <footer class="rodape">
+    <footer class="rodape escuro">
       <div class="container rodape-grade">
-        <p><strong>BRL</strong>
-          Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
+        <p class="rodape-marca"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"><span>Liga de
+            automobilismo virtual em servidor online, só com pilotos humanos.</span></p>
         <ul class="rodape-links">
           <li><a href="index.html">Início</a></li>
           <li><a href="pilotos.html">Pilotos</a></li>
@@ -251,9 +261,11 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
-        <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
-          2026.</p>
-        <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        <div class="rodape-nota">
+          <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
+            2026.</p>
+          <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        </div>
       </div>
     </footer>
   </body>

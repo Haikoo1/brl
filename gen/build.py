@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Gera as 6 paginas do site da BRL. Uso: py gen/build.py brl
+"""Gera o site da BRL: 6 paginas e um perfil por piloto e por equipe.
+Uso: py gen/build.py brl
 
 As imagens vem de <pasta_saida>/img. Logo ausente vira o nome em texto; tracado de
 pista ausente deixa o espaco vazio; sem carro-s4.webp, a contagem sai sem a foto.
 """
+import datetime
 import json
 import math
 import pathlib
 import re
 import sys
-import unicodedata
 from html import escape
 
 import charts
+import comum
 import data
+import perfis
+from comum import (brasao, cabeca, desenho_pista, faixa, juntar, link_equipe, link_piloto, montadora,
+                   slug, telemetria_campeao, tem_arquivo_mapa, url_piloto)
 from icons import icone
 from logos import marca as logo
 
@@ -55,22 +60,6 @@ CORRIDAS_S1 = sum(len(corridas) for corridas in data.S1_CALENDARIO.values())
 FINAL_S1 = data.S1_CALENDARIO["champ4"][-1][1]
 
 # ---------------------------------------------------------------- imagens opcionais
-def slug(texto):
-    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
-    return re.sub(r"[^a-z0-9]+", "-", sem_acento.lower()).strip("-")
-
-
-def desenho_pista(local):
-    nome = slug(local) + ".svg"
-    caixa = re.search(r'viewBox="([^"]+)"', (IMG / "pistas" / nome).read_text(encoding="utf-8")).group(1)
-    largura, altura = (round(float(v)) for v in caixa.split()[2:])
-    return '<img src="img/pistas/{}" alt="" width="{}" height="{}" loading="lazy" decoding="async">'.format(nome, largura, altura)
-
-
-def tem_arquivo_mapa(local):
-    return (IMG / "pistas" / (slug(local) + ".svg")).is_file()
-
-
 def marcas(*pares):
     """pares: (chave, nome)."""
     itens = "".join("<li>{}</li>".format(logo(c, n)) for c, n in pares)
@@ -91,10 +80,6 @@ def link_fonte(fonte, rotulo):
 
 
 # ---------------------------------------------------------------- blocos comuns
-def juntar(blocos, recuo=""):
-    return "\n".join(recuo + b for b in blocos)
-
-
 def nome_equipe(chave):
     return escape(data.EQUIPES[chave][0])
 
@@ -107,28 +92,9 @@ def nome_equipe_s1(chave):
     return escape(data.S1_EQUIPES_NOME[chave])
 
 
-def faixa(conteudo, ident="", tema=""):
-    classes = "faixa"
-    if tema:
-        classes += " tema-" + tema
-    atributo_id = ' id="{}"'.format(ident) if ident else ""
-    return f"""<section class="{classes}"{atributo_id}>
-  <div class="container">
-{conteudo}
-  </div>
-</section>"""
-
-
 def titulo(nivel, texto, nome_icone):
     """Titulo com icone: so onde o icone ajuda a achar o bloco."""
     return f'<h{nivel} class="titulo-icone">{icone(nome_icone)} {texto}</h{nivel}>'
-
-
-def cabeca(texto_titulo, texto=""):
-    paragrafo = "<p>{}</p>".format(texto) if texto else ""
-    return f"""    <div class="faixa-cabeca">
-      <h2>{texto_titulo}</h2>{paragrafo}
-    </div>"""
 
 
 def manchete(editoria, texto):
@@ -146,7 +112,7 @@ def tracado_cabecalho(pista, legenda):
 
 def cabecalho_pagina(texto_titulo, texto, pista="", legenda=""):
     desenho = tracado_cabecalho(pista, legenda) if pista else ""
-    classes = "cabecalho-pagina" + (" cabecalho-pagina--pista" if desenho else "")
+    classes = "cabecalho-pagina escuro" + (" cabecalho-pagina--pista" if desenho else "")
     return f"""<section class="{classes}">
   <div class="container">
     <h1>{texto_titulo}</h1>
@@ -196,11 +162,11 @@ def chamada(texto_titulo, texto, links):
 </section>"""
 
 
-def lista_menu(itens, atual):
+def lista_menu(itens, atual, lado):
     linhas = ['<li><a href="{}"{}>{}{}</a></li>'.format(
         h, ' aria-current="page"' if h == atual else "", r, MARCA_ABA if h == atual else "")
         for h, r in itens]
-    return '<ul class="menu">\n{}\n      </ul>'.format(juntar(linhas, "        "))
+    return '<ul class="menu menu--{}">\n{}\n      </ul>'.format(lado, juntar(linhas, "        "))
 
 
 def paginacao(fname):
@@ -211,12 +177,14 @@ def paginacao(fname):
     mapa = ('<span class="pag-pista" aria-hidden="true">{}</span>'.format(desenho_pista(pista))
             if tem_arquivo_mapa(pista) else "")
     return f"""<nav class="paginacao" aria-label="Página anterior e próxima">
-  <a class="paginacao-proxima" href="{proxima[0]}" rel="next">
-    <span class="pag-texto"><span class="pag-rotulo">Próxima página</span> <strong>{proxima[1]}</strong> <em>{proxima[2]}</em></span>
-    {mapa}
-    <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
-  </a>
-  <a class="paginacao-anterior" href="{anterior[0]}" rel="prev"><span>Voltar para</span> <strong>{anterior[1]}</strong></a>
+  <div class="container">
+    <a class="paginacao-anterior" href="{anterior[0]}" rel="prev"><span class="pag-texto"><span class="pag-rotulo">Voltar para</span> <strong>{anterior[1]}</strong></span></a>
+    <a class="paginacao-proxima" href="{proxima[0]}" rel="next">
+      <span class="pag-texto"><span class="pag-rotulo">Próxima página</span> <strong>{proxima[1]}</strong> <em>{proxima[2]}</em></span>
+      {mapa}
+      <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+  </div>
 </nav>"""
 
 
@@ -281,13 +249,18 @@ def indentar(html):
     return "\n".join(linhas) + "\n"
 
 
-def page(fname, title, descricao, body):
-    return indentar(moldura(fname, title, descricao, body))
+def page(fname, title, descricao, body, navegacao=None):
+    """fname com pasta (piloto/x.html) ganha "../" nos caminhos e marca Pilotos no menu."""
+    pasta = "/" in fname
+    atual = "pilotos.html" if pasta else fname
+    html = moldura(atual, title, descricao, body, paginacao(fname) if navegacao is None else navegacao)
+    if pasta:
+        html = re.sub(r'\b(href|src)="(?!https?:|mailto:|#)', r'\1="../', html)
+    return indentar(html)
 
 
-def moldura(fname, title, descricao, body):
+def moldura(fname, title, descricao, body, navegacao):
     logo_atual = ' aria-current="page"' if fname == "index.html" else ""
-    logo_marca = MARCA_ABA if fname == "index.html" else ""
     rodape = juntar(['<li><a href="{}">{}</a></li>'.format(h, r) for h, r in MENU_RODAPE], "      ")
     return f"""<!doctype html>
 <html lang="pt-br">
@@ -298,36 +271,40 @@ def moldura(fname, title, descricao, body):
   <title>{title} | BRL</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#07080B">
   <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/brl.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo">
+<header class="topo escuro">
   <div class="container barra">
-    <a class="logo" href="index.html" aria-label="BRL, página inicial"{logo_atual}>BRL{logo_marca}</a>
+    <a class="logo" href="index.html" aria-label="BRL, página inicial"{logo_atual}><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"></a>
     <button type="button" class="nav-botao" popovertarget="menu-principal">Menu <i aria-hidden="true"></i></button>
     <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
-      {lista_menu(MENU_ESQ + MENU_DIR, fname)}
+      {lista_menu(MENU_ESQ, fname, "esq")}
+      {lista_menu(MENU_DIR, fname, "dir")}
     </nav>
   </div>
 </header>
 <main id="conteudo" tabindex="-1">
 {body}
 </main>
-{paginacao(fname)}
-<footer class="rodape">
+{navegacao}
+<footer class="rodape escuro">
   <div class="container rodape-grade">
-    <p><strong>BRL</strong> Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
+    <p class="rodape-marca"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"><span>Liga de automobilismo virtual em servidor online, só com pilotos humanos.</span></p>
     <ul class="rodape-links">
 {rodape}
     </ul>
-    <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS, 2026.</p>
-    <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+    <div class="rodape-nota">
+      <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS, 2026.</p>
+      <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+    </div>
   </div>
 </footer>
 </body>
@@ -336,7 +313,7 @@ def moldura(fname, title, descricao, body):
 
 
 # ---------------------------------------------------------------- calendarios
-def calendario(etapas, compacto=False, inicio=1):
+def calendario(etapas, compacto=False, inicio=1, trilho=False):
     """etapas: dicts com 'etapa', 'pista' e, se houver, 'layout' e 'corrida'."""
     itens = []
     for item in etapas:
@@ -351,6 +328,9 @@ def calendario(etapas, compacto=False, inicio=1):
         itens.append("<li>{}</li>".format(" ".join(partes)))
     classes = "calendario calendario--compacto calendario--mapas" if compacto else "calendario calendario--mapas"
     atributo_inicio = ' start="{}"'.format(inicio) if inicio != 1 else ""
+    if trilho:
+        classes += " calendario--trilho"
+        atributo_inicio += ' tabindex="0" aria-label="Etapas em ordem"'
     return f"""<ol class="{classes}"{atributo_inicio}>
 {juntar(itens, "      ")}
     </ol>"""
@@ -380,34 +360,39 @@ def calendario_s1():
 
 
 # ---------------------------------------------------------------- inicio
-def cartao_temporada(numero, selos_marcas, encerrada, nome, titulo_materia, texto, dados, rotulo_link):
-    linhas = ["<div><dt>{}</dt><dd>{}</dd></div>".format(t, d) for t, d in dados]
-    selo = ('<span class="selo selo--encerrada">Encerrada</span>' if encerrada
-            else '<span class="selo selo--breve">Em breve</span>')
-    return f"""      <li class="temporada tema-s{numero}">
-        {marcas(*selos_marcas)}
-        {selo}
-        <h3><span class="editoria">Temporada {numero}: {nome}</span> {titulo_materia}</h3>
-        <p>{texto}</p>
-        <dl class="temporada-dados">
-{juntar(linhas, "          ")}
-        </dl>
-        {link_seta("campeonato.html#temporada-{}".format(numero), rotulo_link)}
-      </li>"""
-
-
 def hero_inicio():
-    return f"""<section class="hero hero--foto">
-  <img class="hero-foto" src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Foto de uma pista de corrida">
+    _, pista, layout = data.S4_CALENDARIO[0]
+    etapas = len(data.S4_CALENDARIO)
+    ultima = data.S4_CALENDARIO[-1][1]
+    mapa = desenho_pista(pista).replace(' loading="lazy"', "") if tem_arquivo_mapa(pista) else ""
+    return f"""<section class="hero escuro">
+  <div class="hero-midia"><img class="hero-foto" src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Foto de uma pista de corrida"></div>
   <div class="container hero-grade">
     <div class="hero-texto">
-      <h1>Temporada 4 leva a BRL ao Assetto Corsa</h1>
-      <p>Com o {escape(data.S4_CARRO)}, a liga de automobilismo virtual terá {len(data.S4_CALENDARIO)} etapas, com abertura em Donington Park e encerramento em Okayama.</p>
+      <h1>Temporada 4 leva a BRL ao {escape(data.S4_SIMULADOR)}</h1>
+      <p>Com o {escape(data.S4_CARRO)}, a liga de automobilismo virtual terá {etapas} etapas, com abertura em {escape(pista)} e encerramento em {escape(ultima)}.</p>
       <div class="acoes">
         <a href="campeonato.html#temporada-4" class="botao">Ver a temporada 4</a>
         <a href="contato.html" class="botao secundario">Como entrar na liga</a>
       </div>
+      <dl class="hero-fatos">
+        <div><dt>etapas na temporada 4</dt><dd data-contar>{etapas}</dd></div>
+        <div><dt>temporadas já disputadas</dt><dd data-contar>3</dd></div>
+        <div><dt>pilotos humanos no grid</dt><dd>100%</dd></div>
+      </dl>
     </div>
+    <aside class="largada" aria-labelledby="largada-titulo">
+      <div class="largada-topo">
+        <h2 id="largada-titulo">Próxima largada</h2>
+        <span class="luzes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="largada-pista">
+        <p>{escape(pista)}<span>Abre o calendário, traçado {escape(layout)}</span></p>
+        {mapa}
+      </div>
+{bloco_largada()}
+      <p class="largada-link">{link_seta("#calendario", "Ver o calendário")}</p>
+    </aside>
   </div>
 </section>"""
 
@@ -416,7 +401,7 @@ def ticker_s4():
     """Faixa com as etapas da temporada 4. A segunda lista so existe para o efeito de repeticao."""
     itens = juntar(['<li><b>{}</b> <span>{}</span></li>'.format(escape(c), escape(p))
                     for c, p, _ in data.S4_CALENDARIO], "      ")
-    return f"""<div class="ticker">
+    return f"""<div class="ticker escuro">
   <p class="ticker-titulo">Temporada 4</p>
   <div class="ticker-pista" tabindex="0" role="region" aria-label="Etapas da temporada 4">
     <ul class="ticker-lista">
@@ -429,23 +414,96 @@ def ticker_s4():
 </div>"""
 
 
+CONTADOR = (("d", "dias"), ("h", "horas"), ("m", "minutos"), ("s", "segundos"))
+
+
+def data_largada():
+    return datetime.datetime.fromisoformat(data.S4_LARGADA) if data.S4_LARGADA else None
+
+
 def bloco_largada():
-    ano, mes, dia = data.S4_LARGADA.split("-")
-    return '    <p class="cd-aviso">Largada: <strong>{}/{}/{}</strong></p>'.format(dia, mes, ano)
+    momento = data_largada()
+    if not momento:
+        return '      <p class="cd-aviso">Largada: <strong>data a anunciar</strong></p>'
+    quando = momento.strftime("%d/%m/%Y") + " às " + (momento.strftime("%Hh%M") if momento.minute else momento.strftime("%Hh"))
+    blocos = ['<li><span class="cd-num cd-{}">--</span> <span class="cd-rotulo">{}</span></li>'.format(chave, rotulo)
+              for chave, rotulo in CONTADOR]
+    # sem JavaScript, a lista fica escondida e a data escrita responde
+    return """      <p class="cd-data">Largada em <time datetime="{0}">{1}</time>.</p>
+      <p class="oculto cd-resumo"></p>
+      <ul class="cd" aria-hidden="true" data-alvo="{0}" hidden>
+{2}
+      </ul>""".format(escape(data.S4_LARGADA), quando, juntar(blocos, "        "))
 
 
-def secao_contagem():
+# ---------- noticias: cada nota resume um fato que ja esta em data.py
+def nota(tipo, arte, titulo_nota, href, texto, classe=""):
+    classes = "nota" + (" " + classe if classe else "")
+    return f"""      <article class="{classes}">
+        <span class="nota-tipo">{tipo}</span>
+        {arte}
+        <h3><a href="{href}">{titulo_nota}</a></h3>
+        <p>{texto}</p>
+      </article>"""
+
+
+def secao_noticias():
+    momento = data_largada()
+    etapas = len(data.S4_CALENDARIO)
     carro = ""
     if (IMG / "carro-s4.webp").is_file():
-        carro = ('\n    <figure class="contagem-carro"><img src="img/carro-s4.webp" width="2000" height="667" '
-                 'loading="lazy" decoding="async" alt="Carro de fórmula branco, visto de lado"></figure>')
-    return f"""<section class="contagem" aria-labelledby="contagem-titulo">
-  <div class="container">
-    <h2 id="contagem-titulo">{manchete("Temporada 4", "A nova temporada vem aí")}</h2>
-    <p>Conheça o {escape(data.S4_CARRO)}, o monoposto que assume o grid da liga.</p>
-{bloco_largada()}{carro}
-  </div>
-</section>"""
+        carro = '<img src="img/carro-s4.webp" width="2000" height="667" loading="lazy" decoding="async" alt="Carro de fórmula branco, visto de lado">'
+    notas = [
+        nota("Temporada 4", carro, "{} assume o grid".format(escape(data.S4_CARRO)), "campeonato.html#temporada-4",
+             "Novo simulador, novo carro e {} etapas pela frente no {}.".format(etapas, escape(data.S4_SIMULADOR)), "nota--capa"),
+        nota("Temporada 3", '<span class="nota-arte" aria-hidden="true">{}</span>'.format(PONTOS_CAMPEAO),
+             "{} fatura a {}".format(escape(CAMPEAO), escape(data.S3_NOME)), "campeonato.html#temporada-3",
+             "{} pontos à frente do vice, {}.".format(PONTOS_CAMPEAO - PONTOS_VICE, escape(VICE)), "nota--ouro"),
+        nota("Regulamento", '<span class="nota-arte" aria-hidden="true">30 s</span>',
+             "Overtake liberado a partir da volta 2", "campeonato.html#regulamento",
+             "Na corrida, 30 s por volta, sem acumular, a até 1 s do carro da frente."),
+        nota("Calendário", '<span class="nota-arte" aria-hidden="true">{}</span>'.format(momento.strftime("%d/%m") if momento else etapas),
+             "{} recebe a abertura".format(escape(data.S4_CALENDARIO[0][1])), "#calendario",
+             "O calendário passa por {} e termina em {}.".format(escape(data.S4_CALENDARIO[1][1]), escape(data.S4_CALENDARIO[-1][1]))),
+        nota("Downloads", '<span class="nota-arte" aria-hidden="true">{}</span>'.format(icone("download")),
+             "Mods e trackpack chegam em breve", "downloads.html",
+             "A página vai reunir regulamento, mods, trackpack, templates e skinpacks."),
+    ]
+    return faixa(f"""{cabeca("Últimas da liga", link=link_seta("campeonato.html", "Todo o campeonato"))}
+    <div class="mural">
+{juntar(notas)}
+    </div>""", "noticias")
+
+
+# ---------- resultados da temporada 3
+def torre_linha(posicao, tom, nome_html, detalhe, pontos, lider):
+    diferenca = "líder" if posicao == 1 else "-{}".format(lider - pontos)
+    classe = ' class="t-{}"'.format(tom) if tom else ""
+    return ('<li{}><span class="torre-pos">{}</span><span class="torre-cor" aria-hidden="true"></span>'
+            '<span class="torre-nome">{} <small>{}</small></span><span class="torre-dif">{}</span>'
+            '<span class="torre-pts">{}<span class="oculto"> pontos</span></span></li>').format(
+                classe, posicao, nome_html, detalhe, diferenca, pontos)
+
+
+def painel_torre(rotulo, linhas, href, texto_link):
+    return f"""        <div class="torre-painel" data-aba="{rotulo}">
+          <h3 class="torre-titulo">{rotulo}</h3>
+          <ol class="torre">
+{juntar(linhas, "            ")}
+          </ol>
+          {link_seta(href, texto_link)}
+        </div>"""
+
+
+def torre_s3():
+    pilotos = [torre_linha(n, montadora(e).lower(), link_piloto(p), escape(data.EQUIPES[e][1]), pts, PONTOS_CAMPEAO)
+               for n, (p, e, pts) in enumerate(data.S3_PILOTOS[:10], 1)]
+    equipes = [torre_linha(n, montadora(e).lower(), link_equipe(e, data.EQUIPES[e][0]), escape(montadora(e)), pts, PONTOS_EQUIPE_CAMPEA)
+               for n, (e, pts) in enumerate(data.S3_EQUIPES, 1)]
+    return f"""      <div class="torre-caixa">
+{painel_torre("Pilotos", pilotos, "campeonato.html#temporada-3", "Classificação completa")}
+{painel_torre("Equipes", equipes, "pilotos.html#temporada-3", "Ver todas as equipes")}
+      </div>"""
 
 
 def brasao_campeao():
@@ -469,190 +527,159 @@ def brasao_campeao():
             '<path d="M100 14l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8-10.6-5.6-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z"/>'
             '<path d="M104 56h16l-14 82H84l10-58-17 7 4-19z"/></g></svg>')
     (IMG / "brasao-s3.svg").write_text(desenho, encoding="utf-8")
-    return '<img class="s3-brasao" src="img/brasao-s3.svg" alt="" width="200" height="176">'
+    return '<img class="campeao-brasao" src="img/brasao-s3.svg" alt="" width="200" height="176">'
 
 
-def etapas_campeao():
-    """As 13 etapas com a chegada do campeao, em ordem."""
-    chegadas = data.S3_CHEGADAS_CAMPEAO
-    pior = max(c for c in chegadas if c)
-    itens = []
-    for n, (local, chegada) in enumerate(zip(data.S3_CALENDARIO, chegadas), 1):
-        if chegada is None:
-            tipo, rotulo, falado, f = "dns", "DNS", "não largou", 0
-        else:
-            tipo = "vitoria" if chegada == 1 else "podio" if chegada <= 3 else "demais"
-            rotulo = "P{}".format(chegada)
-            falado = "vitória" if chegada == 1 else "pódio" if chegada <= 3 else ""
-            f = (pior + 1 - chegada) / pior  # quanto melhor a posicao, maior a barra
-        mapa = ('<span class="e-mapa" aria-hidden="true">{}</span>'.format(desenho_pista(local))
-                if tem_arquivo_mapa(local) else "")
-        extra = ' <span class="oculto">, {}</span>'.format(falado) if falado else ""
-        itens.append(
-            '<li class="r-{}" style="--f:{:.3f};--h:{:.1f}%"><span class="e-num">{}</span> {}<span class="e-nome">{}</span> '
-            '<b class="e-pos">{}</b>{}<span class="e-barra" aria-hidden="true"></span></li>'.format(
-                tipo, f, 100 * f, n, mapa, escape(local), rotulo, extra))
-    return juntar(itens, "        ")
-
-
-def secao_campeao():
-    """Apresentacao do campeao: titulo, nome, conquista e resultados, nessa ordem."""
+def secao_resultados():
     nome, sobrenome = CAMPEAO.split(" ", 1)
-    equipe_s1 = next(data.S1_EQUIPES_NOME[chave] for chave, lista in data.S1_LINEUP.items()
-                     if any(p == CAMPEAO for _, p in lista))
-    vantagem = PONTOS_CAMPEAO - PONTOS_VICE
-    etapas = len(data.S3_CALENDARIO)
-    disputa = juntar(['<li{3}><span>{0}</span> <b>{1} <small>pts</small></b> <i aria-hidden="true" style="--v:{2:.2f}%"></i></li>'.format(
-        escape(p), pts, 100 * pts / PONTOS_CAMPEAO, ' class="lider"' if p == CAMPEAO else "")
-        for p, pts in ((CAMPEAO, PONTOS_CAMPEAO), (VICE, PONTOS_VICE))], "              ")
-    return f"""<section class="faixa tema-s3 s3" aria-labelledby="s3-titulo">
-  <div class="s3-fundo" aria-hidden="true"><i></i><i></i></div>
+    equipe_s1 = next(chave for chave, lista in data.S1_LINEUP.items() if any(p == CAMPEAO for _, p in lista))
+    vitorias = sum(c == 1 for c in data.S3_CHEGADAS_CAMPEAO)
+    podios = sum(bool(c) and c <= 3 for c in data.S3_CHEGADAS_CAMPEAO)
+    numeros = [(PONTOS_CAMPEAO, "pontos"), (PONTOS_CAMPEAO - PONTOS_VICE, "de vantagem"),
+               (vitorias, "vitórias"), (podios, "pódios")]
+    blocos = juntar(["<div><dt>{}</dt><dd data-contar>{}</dd></div>".format(t, v) for v, t in numeros], "          ")
+    return f"""<section class="resultados escuro" id="resultados" aria-labelledby="resultados-titulo">
   <div class="container">
-    <div class="s3-heroi">
-      {brasao_campeao()}
-      <h2 class="s3-titulo" id="s3-titulo">
-        <span class="s3-campeao-luz"><span class="s3-ouro">Campeão</span></span>
-        <span class="s3-edicao">Season 3</span>
-      </h2>
-      <div class="s3-ficha">{logo("rfactor", data.S3_SIMULADOR)} <span>{escape(data.S3_NOME)}</span> <span>{etapas} etapas</span></div>
+    <div class="faixa-cabeca">
+      <h2 id="resultados-titulo">{manchete("Temporada 3 encerrada", "Como terminou a {}".format(escape(data.S3_NOME)))}</h2>
+      <p>{escape(CAMPEAO)} saiu do {POSICAO_S1[CAMPEAO]}º lugar na estreia da liga, pela {nome_equipe_s1(equipe_s1)}, e chegou ao título em {len(data.S3_CALENDARIO)} etapas.</p>
     </div>
-    <div class="s3-nome-faixa">
-      <h3 class="s3-nome"><span>{escape(nome)}</span> <span>{escape(sobrenome)}</span></h3>
-      <p>{nome_equipe(EQUIPE_DO_CAMPEAO)}, campeão da {escape(data.S3_NOME)}</p>
-    </div>
-    <div class="s3-conquista">
-      <h3>{escape(sobrenome)} salta do {POSICAO_S1[CAMPEAO]}º lugar ao título</h3>
-      <p>Da temporada de estreia à {escape(data.S3_NOME)}, {escape(CAMPEAO)} saiu do meio do pelotão para o topo da tabela.</p>
-      <div class="s3-marcos">
-        <dl class="s3-placar">
-          <div><dt>pontos</dt> <dd>{PONTOS_CAMPEAO}</dd></div>
-          <div><dt>de vantagem</dt> <dd>+{vantagem}</dd></div>
+    <div class="resultados-grade">
+      <article class="campeao">
+        <span class="campeao-marca" aria-hidden="true">P1</span>
+        <div>
+          {brasao_campeao()}
+          <p class="campeao-titulo">Campeão da temporada 3</p>
+          <h3 class="campeao-nome"><a href="{url_piloto(CAMPEAO)}"><span>{escape(nome)}</span> <span>{escape(sobrenome)}</span></a></h3>
+          <p class="campeao-equipe">{brasao(EQUIPE_DO_CAMPEAO)} <span>{link_equipe(EQUIPE_DO_CAMPEAO)}</span> {logo("rfactor", data.S3_SIMULADOR)}</p>
+        </div>
+        <dl class="campeao-numeros">
+{blocos}
         </dl>
-        <ol class="s3-salto" aria-label="Trajetória de {escape(CAMPEAO)}">
-          <li><b>{POSICAO_S1[CAMPEAO]}º</b> <span>Temporada 1</span> <small>{escape(equipe_s1)}</small></li>
-          <li><b>1º</b> <span>Temporada 3</span> <small>{nome_equipe(EQUIPE_DO_CAMPEAO)}</small></li>
-        </ol>
-      </div>
+        <dl class="campeao-titulos">
+          <div><dt>Equipe campeã</dt><dd>{link_equipe(EQUIPE_CAMPEA)}, {PONTOS_EQUIPE_CAMPEA} pts</dd></div>
+          <div><dt>Montadora campeã</dt><dd>{MONTADORA_CAMPEA}, {PONTOS_MONTADORA} pts contra {PONTOS_VICE_MONTADORA} da {VICE_MONTADORA}</dd></div>
+        </dl>
+      </article>
+{torre_s3()}
     </div>
-    <div class="s3-resultados">
-      <h3>{escape(sobrenome)}, etapa por etapa</h3>
-      <ul class="s3-legenda" aria-hidden="true">
-        <li class="r-vitoria"><i></i>Vitória</li>
-        <li class="r-podio"><i></i>Pódio</li>
-        <li class="r-demais"><i></i>Demais posições</li>
-        <li class="r-dns"><i></i>DNS: não largou</li>
-      </ul>
-      <ol class="s3-etapas">
-{etapas_campeao()}
-      </ol>
-    </div>
-    <div class="s3-disputa">
-      <h4>A disputa pelo título</h4>
-      <ol>
-{disputa}
-      </ol>
-    </div>
-    <ul class="s3-titulos">
-      <li><span>Equipe campeã</span> <strong>{nome_equipe(EQUIPE_CAMPEA)}</strong> <p>{PONTOS_EQUIPE_CAMPEA} pontos, {PONTOS_EQUIPE_CAMPEA - PONTOS_VICE_EQUIPE} a mais que a {nome_equipe(VICE_EQUIPE)}.</p></li>
-      <li><span>Montadora campeã</span> <strong>{logo(MONTADORA_CAMPEA.lower(), MONTADORA_CAMPEA)}</strong> <p>{PONTOS_MONTADORA} pontos somados, contra {PONTOS_VICE_MONTADORA} da {VICE_MONTADORA}.</p></li>
-    </ul>
-    <div class="acoes">
-      <a href="campeonato.html#temporada-3" class="botao contorno">Ver a classificação da temporada 3</a>
-    </div>
+    {telemetria_campeao("{}, etapa por etapa".format(escape(sobrenome)))}
   </div>
 </section>"""
 
 
-def pagina_inicio():
-    rf = ("rfactor", data.S1_SIMULADOR)
+# ---------- equipes e pilotos em destaque
+def secao_destaques():
+    cartoes = []
+    for chave, pontos in data.S3_EQUIPES[:6]:
+        marca = montadora(chave)
+        cartoes.append(
+            '<li>{} <div><h3>{}</h3> {}</div><div class="pontos-barra" style="--v:{:.1f}%"><i aria-hidden="true"></i><b>{} pts</b></div></li>'.format(
+                brasao(chave), link_equipe(chave), logo(marca.lower(), marca),
+                100 * pontos / PONTOS_EQUIPE_CAMPEA, pontos))
+    return faixa(f"""{cabeca("Equipes em destaque", link=link_seta("pilotos.html", "Pilotos e equipes"))}
+    <ol class="destaque-equipes">
+{juntar(cartoes, "      ")}
+    </ol>
+    <h3>Pódio de pilotos da temporada 3</h3>
+    {podio_s3()}""", "destaques")
+
+
+def secao_calendario():
+    etapas = len(data.S4_CALENDARIO)
+    return faixa(f"""{cabeca("Calendário da temporada 4", "{} etapas no {}. Arraste para o lado para ver todas.".format(etapas, escape(data.S4_SIMULADOR)))}
+    {calendario([{"etapa": c, "pista": p, "layout": l} for c, p, l in data.S4_CALENDARIO], trilho=True)}""", "calendario", "s4")
+
+
+# ---------- garagem: ficha do carro e modelo 3D
+MODELO_3D = "377feadf8cdf4834adca7385731d2d51"
+MODELO_3D_URL = "https://sketchfab.com/3d-models/superformula-23-" + MODELO_3D
+
+
+def secao_garagem():
+    carro = ""
+    if (IMG / "carro-s4.webp").is_file():
+        carro = '<img src="img/carro-s4.webp" width="2000" height="667" loading="lazy" decoding="async" alt="">'
+    ficha = [("Carro oficial", escape(data.S4_CARRO)), ("Simulador", logo("assetto-corsa", data.S4_SIMULADOR)),
+             ("Pneus", "Soft, Hard e Wet"), ("Overtake", "30 s por volta"), ("Grid", "Só pilotos humanos")]
+    linhas = juntar(["<div><dt>{}</dt><dd>{}</dd></div>".format(t, v) for t, v in ficha], "        ")
+    return faixa(f"""{cabeca("Na garagem", "Gire o modelo 3D arrastando, e aproxime com a roda do mouse ou dois dedos. O modelo é ilustrativo, um Super Formula.")}
+    <div class="garagem-grade">
+      <div>
+        <div class="visor3d" data-modelo="{MODELO_3D}">
+          {carro}
+          <a class="botao visor3d-abrir" href="{MODELO_3D_URL}" rel="noopener">Abrir o visualizador 3D</a>
+          <p class="visor3d-aviso">Ao abrir, o visualizador do Sketchfab é carregado.</p>
+        </div>
+        <p class="visor3d-credito">Modelo "SuperFormula 23", de MattDoesBlender, licença <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, publicado no <a href="{MODELO_3D_URL}" rel="noopener">Sketchfab</a>.</p>
+      </div>
+      <dl class="ficha">
+{linhas}
+      </dl>
+    </div>""", "garagem")
+
+
+# ---------- historia
+def cartao_temporada(numero, encerrada, nome, titulo_materia, texto):
+    selo = ('<span class="selo">Encerrada</span>' if encerrada
+            else '<span class="selo selo--breve">Em breve</span>')
+    classe = "temporada" if encerrada else "temporada temporada--atual"
+    return f"""      <li class="{classe} tema-s{numero}">
+        <span class="temporada-num" aria-hidden="true">{numero}</span>
+        {selo}
+        <h3>{titulo_materia}</h3>
+        <p>Temporada {numero}, {nome}. {texto}</p>
+        {link_seta("campeonato.html#temporada-{}".format(numero), "Ver a temporada {}".format(numero))}
+      </li>"""
+
+
+def secao_historia():
     cartoes = [
-        cartao_temporada(
-            1, [rf], True, escape(data.S1_NOME),
-            "{} abre a galeria de campeões".format(escape(data.S1_CAMPEAO)),
-            "A decisão em {} coroou o primeiro dono de um título na liga.".format(FINAL_S1),
-            [("Piloto campeão", escape(data.S1_CAMPEAO)),
-             ("Equipe campeã", nome_equipe_s1(EQUIPE_CAMPEA_S1))],
-            "Rever os playoffs"),
-        cartao_temporada(
-            2, [rf], True, escape(data.S2_NOME),
-            "{} fica com a coroa dos Vipers".format(escape(CAMPEAO_S2)),
-            "Dois modelos de mesmo desempenho dividiram um grid único.",
-            [("Piloto campeão", escape(CAMPEAO_S2)),
-             ("Equipe campeã", nome_equipe_s2(EQUIPE_CAMPEA_S2))],
-            "Rever a temporada 2"),
-        cartao_temporada(
-            3, [rf], True, escape(data.S3_NOME),
-            "{} fatura a {}".format(escape(CAMPEAO), escape(data.S3_NOME)),
-            "O título veio com {} pontos, {} à frente do vice.".format(PONTOS_CAMPEAO, PONTOS_CAMPEAO - PONTOS_VICE),
-            [("Piloto campeão", escape(CAMPEAO)),
-             ("Equipe campeã", nome_equipe(EQUIPE_CAMPEA))],
-            "Rever a temporada 3"),
-        cartao_temporada(
-            4, [("assetto-corsa", data.S4_SIMULADOR)], False, escape(data.S4_SIMULADOR),
-            "Monopostos assumem o grid",
-            "Novo simulador, novo carro e {} etapas pela frente.".format(len(data.S4_CALENDARIO)),
-            [("Carro", escape(data.S4_CARRO)),
-             ("Calendário", "{} etapas".format(len(data.S4_CALENDARIO)))],
-            "Conhecer a temporada 4"),
+        cartao_temporada(1, True, escape(data.S1_NOME),
+                         "{} abre a galeria de campeões".format(escape(data.S1_CAMPEAO)),
+                         "A {} levou o título de equipes.".format(nome_equipe_s1(EQUIPE_CAMPEA_S1))),
+        cartao_temporada(2, True, escape(data.S2_NOME),
+                         "{} fica com a coroa dos Vipers".format(escape(CAMPEAO_S2)),
+                         "A {} levou o título de equipes.".format(nome_equipe_s2(EQUIPE_CAMPEA_S2))),
+        cartao_temporada(3, True, escape(data.S3_NOME),
+                         "{} fatura a {}".format(escape(CAMPEAO), escape(data.S3_NOME)),
+                         "A {} levou o título de equipes.".format(nome_equipe(EQUIPE_CAMPEA))),
+        cartao_temporada(4, False, escape(data.S4_SIMULADOR),
+                         "Monopostos assumem o grid",
+                         "{} etapas com o {}.".format(len(data.S4_CALENDARIO), escape(data.S4_CARRO))),
     ]
-    temporadas = faixa(f"""{cabeca("Quatro temporadas de história na pista")}
-    <ol class="temporadas">
-{juntar(cartoes)}
-    </ol>""")
-
-    campeoes = secao_campeao()
-
     contagens = [(CORRIDAS_S1, len(data.S2_CALENDARIO), len(data.S3_CALENDARIO)),
                  (len(data.S1_PILOTOS), len(data.S2_PILOTOS), len(data.S3_PILOTOS)),
                  (len(data.S1_EQUIPES), len(data.S2_EQUIPES), len(data.S3_EQUIPES))]
-    assert contagens[1][2] == max(contagens[1]), "revisar a manchete do comparativo"
-    comparativo = faixa(f"""{cabeca(manchete("Números", "Grid de pilotos chega ao auge na temporada 3"),
-        "A classificação reuniu {2} nomes, a maior marca da liga. Compare também o número de corridas e de equipes.".format(*contagens[1]))}
-    {charts.grafico_comparativo_temporadas()}""")
+    assert contagens[1][2] == max(contagens[1]), "revisar o texto do comparativo"
+    return faixa(f"""{cabeca("Quatro temporadas de história na pista", "O grid chegou a {} pilotos na temporada 3, a maior marca da liga.".format(contagens[1][2]))}
+    <ol class="temporadas">
+{juntar(cartoes)}
+    </ol>
+    {charts.grafico_comparativo_temporadas()}""", "historia")
 
+
+def secao_liga():
     destinos = [
-        ("livro", "Regras", "Pneus e overtake da temporada 4", "campeonato.html#temporada-4"),
+        ("livro", "Regras", "Pneus e overtake da temporada 4", "campeonato.html#regulamento"),
         ("calendario", "Calendário", "Etapas das temporadas 1 a 4", "campeonato.html"),
-        ("capacete", "Lista de pilotos", "Equipes das temporadas 1 a 3", "pilotos.html"),
+        ("capacete", "Pilotos", "Perfis e equipes das temporadas 1 a 3", "pilotos.html"),
     ]
-    soltos = ["<li>{} <strong>{}</strong> <span>em mensagens</span></li>".format(icone("mensagem"), n)
-              for _, n, _, _ in destinos]
-    reunidos = ['<li>{} <a href="{}"><strong>{}</strong> <span>{}</span></a></li>'.format(icone(i), h, n, d)
-                for i, n, d, h in destinos]
-    comparacao = faixa(f"""{cabeca(manchete("A liga", "Site novo concentra a vida da BRL"),
-        "Regras, calendário e pilotos saem das conversas e passam a ocupar um só endereço.")}
-    <div class="fluxo">
-      <div class="fluxo-antes">
-        <h3>Antes: espalhado</h3>
-        <ul>
-{juntar(soltos, "          ")}
-        </ul>
-      </div>
-      <svg class="fluxo-linhas" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 50 C55 50 45 150 100 150"/><path d="M0 150 H100"/><path d="M0 250 C55 250 45 150 100 150"/>
-      </svg>
-      <div class="fluxo-site">
-        <h3>Com o site: um endereço</h3>
-        <p class="fluxo-marca" aria-hidden="true">BRL</p>
-        <ul>
-{juntar(reunidos, "          ")}
-        </ul>
-      </div>
-    </div>""")
+    itens = ['<li><a href="{}">{} <strong>{}</strong> <span>{}</span></a></li>'.format(h, icone(i), n, d)
+             for i, n, d, h in destinos]
+    return faixa(f"""{cabeca("A liga em um só endereço", "Regras, calendário e pilotos saíram das conversas em mensagens e passaram a morar aqui.")}
+    <ul class="atalhos">
+{juntar(itens, "      ")}
+    </ul>""")
 
-    proxima = faixa(f"""    <div class="faixa-cabeca faixa-cabeca--calendario">
-      <h2>Calendário da Temporada</h2>
-      <p class="cabeca-sub">Uma temporada, vários desafios.</p>
-      <p>Confira o calendário completo da temporada e acompanhe todas as etapas da competição.</p>
-    </div>
-    {calendario_s4()}""", tema="s4")
 
+def pagina_inicio():
     fim = chamada("Seu lugar pode ser no grid",
                   "Confira o que instalar e como pedir entrada na liga.",
                   [("contato.html", "Como entrar na liga"),
                    ("campeonato.html#temporada-4", "Ver carro e regras")])
-
-    return "\n".join([hero_inicio(), ticker_s4(), secao_contagem(), temporadas, campeoes, comparativo, comparacao, proxima, fim])
+    return "\n".join([hero_inicio(), ticker_s4(), secao_noticias(), secao_resultados(), secao_destaques(),
+                      secao_calendario(), secao_garagem(), secao_historia(), secao_liga(), fim])
 
 
 # ---------------------------------------------------------------- podio
@@ -660,7 +687,7 @@ def podio(rotulo, lugares):
     """lugares: [(piloto, equipe, detalhe)] do 1º ao 3º. A ordem visual (2, 1, 3) fica no CSS."""
     itens = []
     for n, (piloto, equipe, detalhe) in enumerate(lugares, 1):
-        linhas = ['<strong>{}</strong>'.format(escape(piloto))]
+        linhas = ['<strong>{}</strong>'.format(link_piloto(piloto))]
         if equipe:
             linhas.append('<span>{}</span>'.format(escape(equipe)))
         if detalhe:
@@ -837,13 +864,14 @@ def pagina_campeonato():
 
 
 # ---------------------------------------------------------------- pilotos
-def cartao_equipe(nome, total, selo, linhas):
+def cartao_equipe(chave, nome, total, selo, linhas):
     miolo = ""
     if linhas:
         miolo = '<ul class="equipe-pilotos">\n{}\n        </ul>'.format(juntar(linhas, "          "))
     return f"""      <li class="equipe">
         <div class="equipe-cabeca">
-          <h3>{escape(nome)}</h3>
+          {brasao(chave)}
+          <h3>{link_equipe(chave, nome)}</h3>
           <span class="equipe-pontos">{total} pts</span>
         </div>
         {selo}
@@ -856,7 +884,7 @@ def grade_equipes(cartoes):
 
 
 def linhas_pontos(pilotos, chave):
-    return ["<li><span>{}</span> <b>{} pts</b></li>".format(escape(p), pts)
+    return ["<li><span>{}</span> <b>{} pts</b></li>".format(link_piloto(p), pts)
             for p, equipe, pts in pilotos if equipe == chave]
 
 
@@ -866,7 +894,7 @@ def equipes_s3():
         nome, _, marca = data.EQUIPES[chave]
         selo = '<span class="equipe-montadora equipe-montadora--{}">{}</span>'.format(
             marca.lower(), logo(marca.lower(), marca))
-        cartoes.append(cartao_equipe(nome, total, selo, linhas_pontos(data.S3_PILOTOS, chave)))
+        cartoes.append(cartao_equipe(chave, nome, total, selo, linhas_pontos(data.S3_PILOTOS, chave)))
     return grade_equipes(cartoes)
 
 
@@ -875,7 +903,7 @@ def equipes_s2():
     for chave, total in data.S2_EQUIPES:
         nome, _, modelo = data.S2_EQUIPES_INFO[chave]
         selo = '<span class="equipe-montadora">{}</span>'.format(escape(data.S2_MODELOS[modelo]))
-        cartoes.append(cartao_equipe(nome, total, selo, linhas_pontos(data.S2_PILOTOS, chave)))
+        cartoes.append(cartao_equipe(chave, nome, total, selo, linhas_pontos(data.S2_PILOTOS, chave)))
     return grade_equipes(cartoes)
 
 
@@ -886,8 +914,8 @@ def equipes_s1():
         linhas = []
         for numero, piloto in data.S1_LINEUP.get(chave, []):
             posicao = " <b>{}º</b>".format(POSICAO_S1[piloto]) if piloto in POSICAO_S1 else ""
-            linhas.append('<li><span><span class="oculto">nº </span><span class="placa-num">{}</span> {}</span>{}</li>'.format(numero, escape(piloto), posicao))
-        cartoes.append(cartao_equipe(data.S1_EQUIPES_NOME[chave], total, "", linhas))
+            linhas.append('<li><span><span class="oculto">nº </span><span class="placa-num">{}</span> {}</span>{}</li>'.format(numero, link_piloto(piloto), posicao))
+        cartoes.append(cartao_equipe(chave, data.S1_EQUIPES_NOME[chave], total, "", linhas))
     return grade_equipes(cartoes)
 
 
@@ -929,7 +957,11 @@ def pagina_pilotos():
       <a href="campeonato.html#temporada-1" class="botao contorno">Ver os playoffs da temporada 1</a>
     </div>""", ident="temporada-1", tema="s1")
 
-    return "\n".join([topo, subnav((3, 2, 1)), grid_s3, duelos_s3, evolucao, grid_s2, grid_s1])
+    nomes = sorted(perfis.pilotos(), key=slug)
+    indice = faixa(f"""{cabeca("Todos os pilotos", "{} nomes, em ordem alfabética. Cada um tem seu perfil.".format(len(nomes)))}
+    {perfis.elenco(nomes)}""", "todos")
+
+    return "\n".join([topo, subnav((3, 2, 1)), grid_s3, duelos_s3, evolucao, grid_s2, grid_s1, indice])
 
 
 # ---------------------------------------------------------------- sobre
@@ -958,7 +990,7 @@ def secao_creditos():
         return ""
     return f"""<section class="creditos">
   <div class="container">
-    <h2>Créditos das imagens</h2>
+    <h2>Créditos das imagens e do modelo 3D</h2>
     <ul>
 {juntar(itens, "      ")}
     </ul>
@@ -1009,7 +1041,7 @@ def pagina_sobre():
       <a href="contato.html" class="botao contorno">Como entrar na liga</a>
     </div>""")
 
-    tcc = faixa(f"""{cabeca("Um projeto de curso", "Este site é um Trabalho de Conclusão de Curso do Técnico em Informática para Internet do CEPEF (Centro de Educação Profissional Ezequiel Ferreira Lima), em Campo Grande - MS, 2026. As páginas usam HTML, CSS, normalize.css e JavaScript, sem bibliotecas de script, e se adaptam ao celular e ao computador.")}""")
+    tcc = faixa(f"""{cabeca("Um projeto de curso", "Este site é um Trabalho de Conclusão de Curso do Técnico em Informática para Internet do CEPEF (Centro de Educação Profissional Ezequiel Ferreira Lima), em Campo Grande - MS, 2026. As páginas usam HTML, CSS, normalize.css e JavaScript, sem bibliotecas de script, e se adaptam ao celular e ao computador. O visualizador 3D da página Início é do Sketchfab e só é carregado quando a pessoa clica para abri-lo.")}""")
 
     return "\n".join(b for b in [topo, liga, linha, tcc, secao_creditos()] if b)
 
@@ -1128,10 +1160,25 @@ def main():
         sys.exit("uso: py gen/build.py <pasta_saida>")
     out = pathlib.Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    IMG = out / "img"
+    IMG = comum.IMG = out / "img"
     for fname, (texto_titulo, descricao, montar) in PAGINAS.items():
         (out / fname).write_text(page(fname, texto_titulo, descricao, montar()), encoding="utf-8")
-    print("ok", list(PAGINAS))
+
+    (out / "piloto").mkdir(exist_ok=True)
+    for nome in perfis.pilotos():
+        corpo, navegacao = perfis.pagina_piloto(nome)
+        fname = comum.url_piloto(nome)
+        descricao = "Resultados de {} na BRL, temporada por temporada.".format(nome)
+        (out / fname).write_text(page(fname, escape(nome), descricao, corpo, navegacao), encoding="utf-8")
+
+    (out / "equipe").mkdir(exist_ok=True)
+    for chave in perfis.equipes():
+        corpo, navegacao = perfis.pagina_equipe(chave)
+        fname = comum.url_equipe(chave)
+        nome = comum.nome_da_equipe(chave)
+        descricao = "A equipe {} na BRL: classificação e pilotos por temporada.".format(nome)
+        (out / fname).write_text(page(fname, escape(nome), descricao, corpo, navegacao), encoding="utf-8")
+    print("ok", list(PAGINAS), "pilotos:", len(perfis.pilotos()), "equipes:", len(perfis.equipes()))
 
 
 if __name__ == "__main__":

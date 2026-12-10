@@ -7,25 +7,28 @@
     <title>Contato | BRL</title>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#07080B">
     <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/brl.css">
     <script src="js/main.js" defer></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
+    <header class="topo escuro">
       <div class="container barra">
-        <a class="logo" href="index.html" aria-label="BRL, página inicial">BRL</a>
+        <a class="logo" href="index.html" aria-label="BRL, página inicial"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"></a>
         <button type="button" class="nav-botao" popovertarget="menu-principal">Menu
           <i aria-hidden="true"></i></button>
         <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
-          <ul class="menu">
+          <ul class="menu menu--esq">
             <li><a href="pilotos.html">Pilotos</a></li>
             <li><a href="campeonato.html">Campeonato</a></li>
             <li><a href="downloads.html">Downloads</a></li>
+          </ul>
+          <ul class="menu menu--dir">
             <li><a href="sobre.html">Sobre</a></li>
             <li><a href="contato.html" aria-current="page">Contato<span class="aba-marca" aria-hidden="true"></span></a></li>
           </ul>
@@ -33,7 +36,7 @@
       </div>
     </header>
     <main id="conteudo" tabindex="-1">
-      <section class="cabecalho-pagina cabecalho-pagina--pista">
+      <section class="cabecalho-pagina escuro cabecalho-pagina--pista">
         <div class="container">
           <h1>Como entrar na BRL</h1>
           <p>Quer largar com a gente? Comece pelo
@@ -77,20 +80,23 @@
       </section>
     </main>
     <nav class="paginacao" aria-label="Página anterior e próxima">
-      <a class="paginacao-proxima" href="index.html" rel="next">
-        <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
-          <strong>Início</strong>
-          <em>A liga e a temporada 4</em></span>
-        <span class="pag-pista" aria-hidden="true"><img src="img/pistas/okayama.svg" alt="" width="419" height="315" loading="lazy" decoding="async"></span>
-        <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
-      </a>
-      <a class="paginacao-anterior" href="sobre.html" rel="prev"><span>Voltar para</span>
-        <strong>Sobre</strong></a>
+      <div class="container">
+        <a class="paginacao-anterior" href="sobre.html" rel="prev"><span class="pag-texto"><span class="pag-rotulo">Voltar
+              para</span>
+            <strong>Sobre</strong></span></a>
+        <a class="paginacao-proxima" href="index.html" rel="next">
+          <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
+            <strong>Início</strong>
+            <em>A liga e a temporada 4</em></span>
+          <span class="pag-pista" aria-hidden="true"><img src="img/pistas/okayama.svg" alt="" width="419" height="315" loading="lazy" decoding="async"></span>
+          <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+      </div>
     </nav>
-    <footer class="rodape">
+    <footer class="rodape escuro">
       <div class="container rodape-grade">
-        <p><strong>BRL</strong>
-          Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
+        <p class="rodape-marca"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"><span>Liga de
+            automobilismo virtual em servidor online, só com pilotos humanos.</span></p>
         <ul class="rodape-links">
           <li><a href="index.html">Início</a></li>
           <li><a href="pilotos.html">Pilotos</a></li>
@@ -99,9 +105,11 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
-        <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
-          2026.</p>
-        <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        <div class="rodape-nota">
+          <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
+            2026.</p>
+          <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        </div>
       </div>
     </footer>
   </body>

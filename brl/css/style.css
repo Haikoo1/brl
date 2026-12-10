@@ -2710,3 +2710,238 @@ main.buscando .faixa .faixa-cabeca p { display: none; }
     background: #0B0C0D;
   }
 }
+
+/* ---------- Funções restauradas: contagem regressiva, animações de rolagem, barra de progresso, setas, impressão ---------- */
+@media print {
+  :root:root:root {
+    --m-claro: initial;
+    --m-escuro:;
+    color-scheme: light;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .podio-degrau {
+      animation: sobe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes desenha {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes sobe {
+  from { clip-path: inset(70% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .topo::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: var(--corrida);
+      transform-origin: left;
+      animation: carga linear both;
+      animation-timeline: scroll(root);
+    }
+    .faixa-cabeca h2, .chamada h2, .faixa > .container > h3, .fluxo-antes {
+      animation: rola-esquerda linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .fluxo-site {
+      animation: rola-direita linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .faixa-cabeca p, .chamada p, .chamada .acoes, .temporadas > li, .equipes > li, .passos > li, .modelos > li, .linha-tempo li, .regras > li, .calendario > li, .podio-piloto, .recolhivel > summary, .faixa .ots, .faixa .aviso, .formulario > * {
+      animation: rola-sobe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    :is(.temporadas, .equipes, .modelos, .calendario) > li:nth-child(3n + 2) {
+      animation-range: entry 12% entry 100%;
+    }
+    :is(.temporadas, .equipes, .modelos, .calendario) > li:nth-child(3n) {
+      animation-range: entry 24% entry 100%;
+    }
+    .faixa .grafico {
+      animation: rola-sobe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+    .calendario--mapas .cal-mapa {
+      animation: desenha linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
+    .ots-barra > div {
+      animation: carga linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@media print {
+  .topo {
+    position: static;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .pular, .nav, .nav-botao, .subnav, .acoes, .ticker {
+    display: none;
+  }
+  .recolhivel::details-content {
+    content-visibility: visible;
+    height: auto;
+  }
+}
+.cd {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 46rem;
+  margin: 1.5rem auto 1rem;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.cd-num {
+  display: block;
+  font-family: var(--titulo);
+  font-size: clamp(2.6rem, 10vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.cd-rotulo {
+  display: block;
+  font-size: clamp(.75rem, 2.6vw, 1rem);
+  color: var(--texto-cor);
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .contagem-carro img {
+      animation: carro-entra linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    .arquivos > li, .skinpacks > li {
+      animation: surge linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .contagem h2 {
+      animation: rola-esquerda linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes carro-entra {
+  from { opacity: 0; translate: 22% 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media print {
+  .cd {
+    display: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pag-setas i {
+    animation: pag-pisca 1.2s ease-in-out infinite;
+  }
+  .pag-setas i:nth-child(2) {
+    animation-delay: .18s;
+  }
+  .pag-setas i:nth-child(3) {
+    animation-delay: .36s;
+  }
+}
+@keyframes pag-pisca {
+  0%, 100% { opacity: .25; }
+  45% { opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .paginacao-proxima {
+      animation: surge linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@media print {
+  .paginacao {
+    display: none;
+  }
+}
+.cd {
+  gap: 0;
+  border-block: 1px solid var(--regua-forte);
+}
+.cd li {
+  padding: 1.1rem .25rem 1rem;
+  background: none;
+  border: 0;
+}
+.cd li + li {
+  border-left: 1px solid var(--regua);
+}
+@keyframes surge {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes rola-sobe {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes rola-esquerda {
+  from { opacity: 0; translate: -16px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes rola-direita {
+  from { opacity: 0; translate: 16px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .s3-disputa i {
+      animation: g-crescer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      transform-origin: left;
+    }
+  }
+}
+@media print {
+  .s3-ouro {
+    color: #CDB06C;
+    background: none;
+  }
+  .busca, .ticker-pausa {
+    display: none;
+  }
+  .subnav-fixa {
+    position: static;
+  }
+  .js-oculto {
+    display: revert !important;
+  }
+  .formulario .campo-erro.js-oculto {
+    display: none !important;
+  }
+}
+.cd[hidden] {
+  display: none;
+}
+.cd-data {
+  text-align: center;
+  margin-inline: auto;
+}

@@ -7,25 +7,28 @@
     <title>Pilotos | BRL</title>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#07080B">
     <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/brl.css">
     <script src="js/main.js" defer></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
+    <header class="topo escuro">
       <div class="container barra">
-        <a class="logo" href="index.html" aria-label="BRL, página inicial">BRL</a>
+        <a class="logo" href="index.html" aria-label="BRL, página inicial"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"></a>
         <button type="button" class="nav-botao" popovertarget="menu-principal">Menu
           <i aria-hidden="true"></i></button>
         <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
-          <ul class="menu">
+          <ul class="menu menu--esq">
             <li><a href="pilotos.html" aria-current="page">Pilotos<span class="aba-marca" aria-hidden="true"></span></a></li>
             <li><a href="campeonato.html">Campeonato</a></li>
             <li><a href="downloads.html">Downloads</a></li>
+          </ul>
+          <ul class="menu menu--dir">
             <li><a href="sobre.html">Sobre</a></li>
             <li><a href="contato.html">Contato</a></li>
           </ul>
@@ -33,7 +36,7 @@
       </div>
     </header>
     <main id="conteudo" tabindex="-1">
-      <section class="cabecalho-pagina cabecalho-pagina--pista">
+      <section class="cabecalho-pagina escuro cabecalho-pagina--pista">
         <div class="container">
           <h1>Pilotos e equipes</h1>
           <p>Quem fez a história das três primeiras temporadas, equipe por equipe.</p>
@@ -61,135 +64,145 @@
           <ul class="equipes">
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>Adler Works</h3>
+                <span class="brasao brasao--lider" aria-hidden="true">AW</span>
+                <h3><a href="equipe/adler.html">Adler Works</a></h3>
                 <span class="equipe-pontos">570 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--ford"><span class="marca marca--ford"><img src="img/logos/ford.svg" alt="" width="265" height="95"><span class="marca-nome">Ford</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Luiz César</span>
+                <li><span><a href="piloto/luiz-cesar.html">Luiz César</a></span>
                   <b>237 pts</b></li>
-                <li><span>Lucas Taraciuk</span>
+                <li><span><a href="piloto/lucas-taraciuk.html">Lucas Taraciuk</a></span>
                   <b>214 pts</b></li>
-                <li><span>Pedro Igor</span>
+                <li><span><a href="piloto/pedro-igor.html">Pedro Igor</a></span>
                   <b>88 pts</b></li>
               </ul>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>Midnight SimRacing</h3>
+                <span class="brasao brasao--honda" aria-hidden="true">MS</span>
+                <h3><a href="equipe/midnight.html">Midnight SimRacing</a></h3>
                 <span class="equipe-pontos">534 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--honda"><span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></span>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>MRT (Mendonca Racing Team)</h3>
+                <span class="brasao brasao--honda" aria-hidden="true">MRT</span>
+                <h3><a href="equipe/mrt.html">MRT (Mendonca Racing Team)</a></h3>
                 <span class="equipe-pontos">529 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--honda"><span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Vitor Borges</span>
+                <li><span><a href="piloto/vitor-borges.html">Vitor Borges</a></span>
                   <b>249 pts</b></li>
-                <li><span>Eduardo Mendonça</span>
+                <li><span><a href="piloto/eduardo-mendonca.html">Eduardo Mendonça</a></span>
                   <b>157 pts</b></li>
-                <li><span>Theo Torres</span>
+                <li><span><a href="piloto/theo-torres.html">Theo Torres</a></span>
                   <b>101 pts</b></li>
               </ul>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>RP Motorsports</h3>
+                <span class="brasao brasao--ford" aria-hidden="true">RP</span>
+                <h3><a href="equipe/rp.html">RP Motorsports</a></h3>
                 <span class="equipe-pontos">447 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--ford"><span class="marca marca--ford"><img src="img/logos/ford.svg" alt="" width="265" height="95"><span class="marca-nome">Ford</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Ranniel Pereira</span>
+                <li><span><a href="piloto/ranniel-pereira.html">Ranniel Pereira</a></span>
                   <b>170 pts</b></li>
-                <li><span>Miguel Coutinho</span>
+                <li><span><a href="piloto/miguel-coutinho.html">Miguel Coutinho</a></span>
                   <b>136 pts</b></li>
-                <li><span>Cris Santos</span>
+                <li><span><a href="piloto/cris-santos.html">Cris Santos</a></span>
                   <b>55 pts</b></li>
-                <li><span>Bernardo Raphael</span>
+                <li><span><a href="piloto/bernardo-raphael.html">Bernardo Raphael</a></span>
                   <b>19 pts</b></li>
               </ul>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>JOTA AF Corsa</h3>
+                <span class="brasao brasao--honda" aria-hidden="true">JOTA</span>
+                <h3><a href="equipe/jota.html">JOTA AF Corsa</a></h3>
                 <span class="equipe-pontos">422 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--honda"><span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Victor Salles</span>
+                <li><span><a href="piloto/victor-salles.html">Victor Salles</a></span>
                   <b>299 pts</b></li>
-                <li><span>Nael Caetano</span>
+                <li><span><a href="piloto/nael-caetano.html">Nael Caetano</a></span>
                   <b>33 pts</b></li>
               </ul>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>Shadow Land Crew</h3>
+                <span class="brasao brasao--honda" aria-hidden="true">SLC</span>
+                <h3><a href="equipe/shadow.html">Shadow Land Crew</a></h3>
                 <span class="equipe-pontos">294 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--honda"><span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Thiago Rezende</span>
+                <li><span><a href="piloto/thiago-rezende.html">Thiago Rezende</a></span>
                   <b>87 pts</b></li>
-                <li><span>Vitor Henrique</span>
+                <li><span><a href="piloto/vitor-henrique.html">Vitor Henrique</a></span>
                   <b>79 pts</b></li>
-                <li><span>Nicolas Correa</span>
+                <li><span><a href="piloto/nicolas-correa.html">Nicolas Correa</a></span>
                   <b>31 pts</b></li>
               </ul>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>TitanFury Racing</h3>
+                <span class="brasao brasao--honda" aria-hidden="true">TR</span>
+                <h3><a href="equipe/titan.html">TitanFury Racing</a></h3>
                 <span class="equipe-pontos">246 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--honda"><span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Igor Barreto</span>
+                <li><span><a href="piloto/igor-barreto.html">Igor Barreto</a></span>
                   <b>138 pts</b></li>
-                <li><span>Vitor França</span>
+                <li><span><a href="piloto/vitor-franca.html">Vitor França</a></span>
                   <b>62 pts</b></li>
-                <li><span>Peter Saline</span>
+                <li><span><a href="piloto/peter-saline.html">Peter Saline</a></span>
                   <b>45 pts</b></li>
               </ul>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>VAV Motorsports</h3>
+                <span class="brasao brasao--ford" aria-hidden="true">VAV</span>
+                <h3><a href="equipe/vav.html">VAV Motorsports</a></h3>
                 <span class="equipe-pontos">57 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--ford"><span class="marca marca--ford"><img src="img/logos/ford.svg" alt="" width="265" height="95"><span class="marca-nome">Ford</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Pedro Moura</span>
+                <li><span><a href="piloto/pedro-moura.html">Pedro Moura</a></span>
                   <b>43 pts</b></li>
-                <li><span>BenjaDur</span>
+                <li><span><a href="piloto/benjadur.html">BenjaDur</a></span>
                   <b>12 pts</b></li>
-                <li><span>Guilherme Augusto</span>
+                <li><span><a href="piloto/guilherme-augusto.html">Guilherme Augusto</a></span>
                   <b>0 pts</b></li>
               </ul>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>Amorim Racing Team (ART)</h3>
+                <span class="brasao brasao--ford" aria-hidden="true">ART</span>
+                <h3><a href="equipe/art.html">Amorim Racing Team (ART)</a></h3>
                 <span class="equipe-pontos">45 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--ford"><span class="marca marca--ford"><img src="img/logos/ford.svg" alt="" width="265" height="95"><span class="marca-nome">Ford</span></span></span>
             </li>
             <li class="equipe">
               <div class="equipe-cabeca">
-                <h3>SGTV Motorsport</h3>
+                <span class="brasao brasao--ford" aria-hidden="true">SGTV</span>
+                <h3><a href="equipe/sgtv.html">SGTV Motorsport</a></h3>
                 <span class="equipe-pontos">31 pts</span>
               </div>
               <span class="equipe-montadora equipe-montadora--ford"><span class="marca marca--ford"><img src="img/logos/ford.svg" alt="" width="265" height="95"><span class="marca-nome">Ford</span></span></span>
               <ul class="equipe-pilotos">
-                <li><span>Allan Jefferson</span>
+                <li><span><a href="piloto/allan-jefferson.html">Allan Jefferson</a></span>
                   <b>16 pts</b></li>
-                <li><span>Rick SDJ</span>
+                <li><span><a href="piloto/rick-sdj.html">Rick SDJ</a></span>
                   <b>15 pts</b></li>
-                <li><span>Eduardo Bermudez</span>
+                <li><span><a href="piloto/eduardo-bermudez.html">Eduardo Bermudez</a></span>
                   <b>0 pts</b></li>
               </ul>
             </li>
@@ -386,127 +399,138 @@
             <ul class="equipes">
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Mendonca Racing (MRT)</h3>
+                  <span class="brasao brasao--honda" aria-hidden="true">MRT</span>
+                  <h3><a href="equipe/mrt.html">Mendonca Racing (MRT)</a></h3>
                   <span class="equipe-pontos">321 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper Competition Coupé</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Isac Nilton</span>
+                  <li><span><a href="piloto/isac-nilton.html">Isac Nilton</a></span>
                     <b>245 pts</b></li>
-                  <li><span>Vitor Borges</span>
+                  <li><span><a href="piloto/vitor-borges.html">Vitor Borges</a></span>
                     <b>61 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Adler Works</h3>
+                  <span class="brasao brasao--lider" aria-hidden="true">AW</span>
+                  <h3><a href="equipe/adler.html">Adler Works</a></h3>
                   <span class="equipe-pontos">251 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper GTS-R</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Ranniel Pereira</span>
+                  <li><span><a href="piloto/ranniel-pereira.html">Ranniel Pereira</a></span>
                     <b>165 pts</b></li>
-                  <li><span>Lucas Taraciuk</span>
+                  <li><span><a href="piloto/lucas-taraciuk.html">Lucas Taraciuk</a></span>
                     <b>80 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Amorim Racing (ART)</h3>
+                  <span class="brasao brasao--ford" aria-hidden="true">ART</span>
+                  <h3><a href="equipe/art.html">Amorim Racing (ART)</a></h3>
                   <span class="equipe-pontos">236 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper Competition Coupé</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Theo Torres</span>
+                  <li><span><a href="piloto/theo-torres.html">Theo Torres</a></span>
                     <b>149 pts</b></li>
-                  <li><span>Shuz</span>
+                  <li><span><a href="piloto/shuz.html">Shuz</a></span>
                     <b>67 pts</b></li>
-                  <li><span>Otávio Marinho</span>
+                  <li><span><a href="piloto/otavio-marinho.html">Otávio Marinho</a></span>
                     <b>8 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Ravenwest Motorsport</h3>
+                  <span class="brasao" aria-hidden="true">RM</span>
+                  <h3><a href="equipe/ravenwest.html">Ravenwest Motorsport</a></h3>
                   <span class="equipe-pontos">220 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper Competition Coupé</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Eduardo Mendonça</span>
+                  <li><span><a href="piloto/eduardo-mendonca.html">Eduardo Mendonça</a></span>
                     <b>168 pts</b></li>
-                  <li><span>Vitor Henrique</span>
+                  <li><span><a href="piloto/vitor-henrique.html">Vitor Henrique</a></span>
                     <b>52 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>42 Motorsports</h3>
+                  <span class="brasao" aria-hidden="true">42</span>
+                  <h3><a href="equipe/m42.html">42 Motorsports</a></h3>
                   <span class="equipe-pontos">109 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper Competition Coupé</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Luiz Henrique</span>
+                  <li><span><a href="piloto/luiz-henrique.html">Luiz Henrique</a></span>
                     <b>81 pts</b></li>
-                  <li><span>Miguel Fontes</span>
+                  <li><span><a href="piloto/miguel-fontes.html">Miguel Fontes</a></span>
                     <b>28 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Azure Harmony</h3>
+                  <span class="brasao" aria-hidden="true">AH</span>
+                  <h3><a href="equipe/azure.html">Azure Harmony</a></h3>
                   <span class="equipe-pontos">77 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper GTS-R</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Luiz Costa</span>
+                  <li><span><a href="piloto/luiz-costa.html">Luiz Costa</a></span>
                     <b>57 pts</b></li>
-                  <li><span>Igor Barreto</span>
+                  <li><span><a href="piloto/igor-barreto.html">Igor Barreto</a></span>
                     <b>20 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Invicta Racing</h3>
+                  <span class="brasao" aria-hidden="true">IR</span>
+                  <h3><a href="equipe/invicta.html">Invicta Racing</a></h3>
                   <span class="equipe-pontos">39 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper Competition Coupé</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Pedro Henrique</span>
+                  <li><span><a href="piloto/pedro-henrique.html">Pedro Henrique</a></span>
                     <b>39 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>RedBull TBR Racing</h3>
+                  <span class="brasao" aria-hidden="true">RTR</span>
+                  <h3><a href="equipe/rbr.html">RedBull TBR Racing</a></h3>
                   <span class="equipe-pontos">34 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper Competition Coupé</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Remulo Grangeiro</span>
+                  <li><span><a href="piloto/remulo-grangeiro.html">Remulo Grangeiro</a></span>
                     <b>34 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>SDJ Motorsports</h3>
+                  <span class="brasao" aria-hidden="true">SDJ</span>
+                  <h3><a href="equipe/sdj.html">SDJ Motorsports</a></h3>
                   <span class="equipe-pontos">10 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper GTS-R</span>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>KS Motorsports</h3>
+                  <span class="brasao" aria-hidden="true">KS</span>
+                  <h3><a href="equipe/ks.html">KS Motorsports</a></h3>
                   <span class="equipe-pontos">8 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper GTS-R</span>
                 <ul class="equipe-pilotos">
-                  <li><span>Marlon Rafael</span>
+                  <li><span><a href="piloto/marlon-rafael.html">Marlon Rafael</a></span>
                     <b>8 pts</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>KDR Orlen</h3>
+                  <span class="brasao" aria-hidden="true">KDR</span>
+                  <h3><a href="equipe/kdr.html">KDR Orlen</a></h3>
                   <span class="equipe-pontos">0 pts</span>
                 </div>
                 <span class="equipe-montadora">Viper GTS-R</span>
@@ -616,158 +640,167 @@
             <ul class="equipes">
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>LKT-RBL Racing</h3>
+                  <span class="brasao" aria-hidden="true">LKT</span>
+                  <h3><a href="equipe/lkt.html">LKT-RBL Racing</a></h3>
                   <span class="equipe-pontos">1162 pts</span>
                 </div>
                 <ul class="equipe-pilotos">
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">19</span>
-                      Cleisson Cordeiro</span>
+                      <a href="piloto/cleisson-cordeiro.html">Cleisson Cordeiro</a></span>
                     <b>2º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">56</span>
-                      Rian Gustavo</span>
+                      <a href="piloto/rian-gustavo.html">Rian Gustavo</a></span>
                     <b>6º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">75</span>
-                      Cleiton Lima</span>
+                      <a href="piloto/cleiton-lima.html">Cleiton Lima</a></span>
                     <b>4º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">94</span>
-                      Davi Emanuel</span>
+                      <a href="piloto/davi-emanuel.html">Davi Emanuel</a></span>
                     <b>1º</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Stompa Top Team</h3>
+                  <span class="brasao" aria-hidden="true">STT</span>
+                  <h3><a href="equipe/stompa.html">Stompa Top Team</a></h3>
                   <span class="equipe-pontos">779 pts</span>
                 </div>
                 <ul class="equipe-pilotos">
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">09</span>
-                      Bernardo Raphael</span>
+                      <a href="piloto/bernardo-raphael.html">Bernardo Raphael</a></span>
                     <b>3º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">37</span>
-                      Miguel Fontes</span>
+                      <a href="piloto/miguel-fontes.html">Miguel Fontes</a></span>
                     <b>17º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">38</span>
-                      Victor Salles</span>
+                      <a href="piloto/victor-salles.html">Victor Salles</a></span>
                     <b>11º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">73</span>
-                      Luiz César</span>
+                      <a href="piloto/luiz-cesar.html">Luiz César</a></span>
                     <b>7º</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>TitanFury Racing</h3>
+                  <span class="brasao brasao--honda" aria-hidden="true">TR</span>
+                  <h3><a href="equipe/titan.html">TitanFury Racing</a></h3>
                   <span class="equipe-pontos">464 pts</span>
                 </div>
                 <ul class="equipe-pilotos">
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">34</span>
-                      Rodrigo Soares</span>
+                      <a href="piloto/rodrigo-soares.html">Rodrigo Soares</a></span>
                     <b>19º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">71</span>
-                      Igor Barreto</span>
+                      <a href="piloto/igor-barreto.html">Igor Barreto</a></span>
                     <b>12º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">81</span>
-                      João Amorim</span></li>
+                      <a href="piloto/joao-amorim.html">João Amorim</a></span></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">88</span>
-                      Santino Pucheta</span>
+                      <a href="piloto/santino-pucheta.html">Santino Pucheta</a></span>
                     <b>5º</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Ipiranga Racing</h3>
+                  <span class="brasao" aria-hidden="true">IR</span>
+                  <h3><a href="equipe/ipiranga.html">Ipiranga Racing</a></h3>
                   <span class="equipe-pontos">355 pts</span>
                 </div>
                 <ul class="equipe-pilotos">
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">8</span>
-                      Pedro Diniz</span>
+                      <a href="piloto/pedro-diniz.html">Pedro Diniz</a></span>
                     <b>21º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">12</span>
-                      Samuel Victor</span>
+                      <a href="piloto/samuel-victor.html">Samuel Victor</a></span>
                     <b>10º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">48</span>
-                      Vitor Henrique</span>
+                      <a href="piloto/vitor-henrique.html">Vitor Henrique</a></span>
                     <b>14º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">91</span>
-                      Vic</span></li>
+                      <a href="piloto/vic.html">Vic</a></span></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Mendonca Racing Team</h3>
+                  <span class="brasao brasao--honda" aria-hidden="true">MRT</span>
+                  <h3><a href="equipe/mrt.html">Mendonca Racing Team</a></h3>
                   <span class="equipe-pontos">296 pts</span>
                 </div>
                 <ul class="equipe-pilotos">
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">03</span>
-                      Fyl Adler</span></li>
+                      <a href="piloto/fyl-adler.html">Fyl Adler</a></span></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">67</span>
-                      Eric Bortolas</span>
+                      <a href="piloto/eric-bortolas.html">Eric Bortolas</a></span>
                     <b>16º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">97</span>
-                      Eduardo Mendonça</span>
+                      <a href="piloto/eduardo-mendonca.html">Eduardo Mendonça</a></span>
                     <b>8º</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>KS Motorsports</h3>
+                  <span class="brasao" aria-hidden="true">KS</span>
+                  <h3><a href="equipe/ks.html">KS Motorsports</a></h3>
                   <span class="equipe-pontos">240 pts</span>
                 </div>
                 <ul class="equipe-pilotos">
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">16</span>
-                      Pedro Igor</span>
+                      <a href="piloto/pedro-igor.html">Pedro Igor</a></span>
                     <b>15º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">18</span>
-                      Julio Victor</span>
+                      <a href="piloto/julio-victor.html">Julio Victor</a></span>
                     <b>22º</b></li>
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">79</span>
-                      Luiz DaCosta</span>
+                      <a href="piloto/luiz-dacosta.html">Luiz DaCosta</a></span>
                     <b>13º</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Thunder Racing Team</h3>
+                  <span class="brasao" aria-hidden="true">TRT</span>
+                  <h3><a href="equipe/thunder.html">Thunder Racing Team</a></h3>
                   <span class="equipe-pontos">229 pts</span>
                 </div>
                 <ul class="equipe-pilotos">
                   <li><span><span class="oculto">nº
                       </span><span class="placa-num">22</span>
-                      Pyetro Biasio</span>
+                      <a href="piloto/pyetro-biasio.html">Pyetro Biasio</a></span>
                     <b>9º</b></li>
                 </ul>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Warriors Racing</h3>
+                  <span class="brasao" aria-hidden="true">WR</span>
+                  <h3><a href="equipe/warriors.html">Warriors Racing</a></h3>
                   <span class="equipe-pontos">29 pts</span>
                 </div>
               </li>
               <li class="equipe">
                 <div class="equipe-cabeca">
-                  <h3>Evangelismo Racing</h3>
+                  <span class="brasao" aria-hidden="true">ER</span>
+                  <h3><a href="equipe/evangelismo.html">Evangelismo Racing</a></h3>
                   <span class="equipe-pontos">24 pts</span>
                 </div>
               </li>
@@ -778,22 +811,134 @@
           </div>
         </div>
       </section>
+      <section class="faixa" id="todos">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2>Todos os pilotos</h2><p>50 nomes, em ordem alfabética. Cada um tem seu perfil.</p>
+          </div>
+          <ul class="elenco">
+            <li><a href="piloto/allan-jefferson.html"><span class="avatar" aria-hidden="true">AJ</span>
+                Allan Jefferson</a></li>
+            <li><a href="piloto/benjadur.html"><span class="avatar" aria-hidden="true">BE</span>
+                BenjaDur</a></li>
+            <li><a href="piloto/bernardo-raphael.html"><span class="avatar" aria-hidden="true">BR</span>
+                Bernardo Raphael</a></li>
+            <li><a href="piloto/cleisson-cordeiro.html"><span class="avatar" aria-hidden="true">CC</span>
+                Cleisson Cordeiro</a></li>
+            <li><a href="piloto/cleiton-lima.html"><span class="avatar" aria-hidden="true">CL</span>
+                Cleiton Lima</a></li>
+            <li><a href="piloto/cris-santos.html"><span class="avatar" aria-hidden="true">CS</span>
+                Cris Santos</a></li>
+            <li><a href="piloto/davi-emanuel.html"><span class="avatar" aria-hidden="true">DE</span>
+                Davi Emanuel</a></li>
+            <li><a href="piloto/eduardo-bermudez.html"><span class="avatar" aria-hidden="true">EB</span>
+                Eduardo Bermudez</a></li>
+            <li><a href="piloto/eduardo-mendonca.html"><span class="avatar" aria-hidden="true">EM</span>
+                Eduardo Mendonça</a></li>
+            <li><a href="piloto/eric-bortolas.html"><span class="avatar" aria-hidden="true">EB</span>
+                Eric Bortolas</a></li>
+            <li><a href="piloto/fyl-adler.html"><span class="avatar" aria-hidden="true">FA</span>
+                Fyl Adler</a></li>
+            <li><a href="piloto/guilherme-augusto.html"><span class="avatar" aria-hidden="true">GA</span>
+                Guilherme Augusto</a></li>
+            <li><a href="piloto/igor-barreto.html"><span class="avatar" aria-hidden="true">IB</span>
+                Igor Barreto</a></li>
+            <li><a href="piloto/isac-nilton.html"><span class="avatar" aria-hidden="true">IN</span>
+                Isac Nilton</a></li>
+            <li><a href="piloto/joao-amorim.html"><span class="avatar" aria-hidden="true">JA</span>
+                João Amorim</a></li>
+            <li><a href="piloto/joao-vitor.html"><span class="avatar" aria-hidden="true">JV</span>
+                Joao Vitor</a></li>
+            <li><a href="piloto/julio-victor.html"><span class="avatar" aria-hidden="true">JV</span>
+                Julio Victor</a></li>
+            <li><a href="piloto/lucas-taraciuk.html"><span class="avatar" aria-hidden="true">LT</span>
+                Lucas Taraciuk</a></li>
+            <li><a href="piloto/luiz-cesar.html"><span class="avatar" aria-hidden="true">LC</span>
+                Luiz César</a></li>
+            <li><a href="piloto/luiz-costa.html"><span class="avatar" aria-hidden="true">LC</span>
+                Luiz Costa</a></li>
+            <li><a href="piloto/luiz-dacosta.html"><span class="avatar" aria-hidden="true">LD</span>
+                Luiz DaCosta</a></li>
+            <li><a href="piloto/luiz-henrique.html"><span class="avatar" aria-hidden="true">LH</span>
+                Luiz Henrique</a></li>
+            <li><a href="piloto/marlon-rafael.html"><span class="avatar" aria-hidden="true">MR</span>
+                Marlon Rafael</a></li>
+            <li><a href="piloto/miguel-coutinho.html"><span class="avatar" aria-hidden="true">MC</span>
+                Miguel Coutinho</a></li>
+            <li><a href="piloto/miguel-fontes.html"><span class="avatar" aria-hidden="true">MF</span>
+                Miguel Fontes</a></li>
+            <li><a href="piloto/nael-caetano.html"><span class="avatar" aria-hidden="true">NC</span>
+                Nael Caetano</a></li>
+            <li><a href="piloto/nicolas-correa.html"><span class="avatar" aria-hidden="true">NC</span>
+                Nicolas Correa</a></li>
+            <li><a href="piloto/otavio-marinho.html"><span class="avatar" aria-hidden="true">OM</span>
+                Otávio Marinho</a></li>
+            <li><a href="piloto/pedro-diniz.html"><span class="avatar" aria-hidden="true">PD</span>
+                Pedro Diniz</a></li>
+            <li><a href="piloto/pedro-henrique.html"><span class="avatar" aria-hidden="true">PH</span>
+                Pedro Henrique</a></li>
+            <li><a href="piloto/pedro-igor.html"><span class="avatar" aria-hidden="true">PI</span>
+                Pedro Igor</a></li>
+            <li><a href="piloto/pedro-moura.html"><span class="avatar" aria-hidden="true">PM</span>
+                Pedro Moura</a></li>
+            <li><a href="piloto/peter-saline.html"><span class="avatar" aria-hidden="true">PS</span>
+                Peter Saline</a></li>
+            <li><a href="piloto/pyetro-biasio.html"><span class="avatar" aria-hidden="true">PB</span>
+                Pyetro Biasio</a></li>
+            <li><a href="piloto/ranniel-pereira.html"><span class="avatar" aria-hidden="true">RP</span>
+                Ranniel Pereira</a></li>
+            <li><a href="piloto/remulo-grangeiro.html"><span class="avatar" aria-hidden="true">RG</span>
+                Remulo Grangeiro</a></li>
+            <li><a href="piloto/rian-gustavo.html"><span class="avatar" aria-hidden="true">RG</span>
+                Rian Gustavo</a></li>
+            <li><a href="piloto/rick-sdj.html"><span class="avatar" aria-hidden="true">RS</span>
+                Rick SDJ</a></li>
+            <li><a href="piloto/rodrigo-soares.html"><span class="avatar" aria-hidden="true">RS</span>
+                Rodrigo Soares</a></li>
+            <li><a href="piloto/samuel-victor.html"><span class="avatar" aria-hidden="true">SV</span>
+                Samuel Victor</a></li>
+            <li><a href="piloto/santino-pucheta.html"><span class="avatar" aria-hidden="true">SP</span>
+                Santino Pucheta</a></li>
+            <li><a href="piloto/shuz.html"><span class="avatar" aria-hidden="true">SH</span>
+                Shuz</a></li>
+            <li><a href="piloto/theo-torres.html"><span class="avatar" aria-hidden="true">TT</span>
+                Theo Torres</a></li>
+            <li><a href="piloto/thiago-gabriel.html"><span class="avatar" aria-hidden="true">TG</span>
+                Thiago Gabriel</a></li>
+            <li><a href="piloto/thiago-rezende.html"><span class="avatar" aria-hidden="true">TR</span>
+                Thiago Rezende</a></li>
+            <li><a href="piloto/vic.html"><span class="avatar" aria-hidden="true">VI</span>
+                Vic</a></li>
+            <li><a href="piloto/victor-salles.html"><span class="avatar" aria-hidden="true">VS</span>
+                Victor Salles</a></li>
+            <li><a href="piloto/vitor-borges.html"><span class="avatar" aria-hidden="true">VB</span>
+                Vitor Borges</a></li>
+            <li><a href="piloto/vitor-franca.html"><span class="avatar" aria-hidden="true">VF</span>
+                Vitor França</a></li>
+            <li><a href="piloto/vitor-henrique.html"><span class="avatar" aria-hidden="true">VH</span>
+                Vitor Henrique</a></li>
+          </ul>
+        </div>
+      </section>
     </main>
     <nav class="paginacao" aria-label="Página anterior e próxima">
-      <a class="paginacao-proxima" href="campeonato.html" rel="next">
-        <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
-          <strong>Campeonato</strong>
-          <em>Calendários, pódios e regras</em></span>
-        <span class="pag-pista" aria-hidden="true"><img src="img/pistas/suzuka.svg" alt="" width="1119" height="597" loading="lazy" decoding="async"></span>
-        <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
-      </a>
-      <a class="paginacao-anterior" href="index.html" rel="prev"><span>Voltar para</span>
-        <strong>Início</strong></a>
+      <div class="container">
+        <a class="paginacao-anterior" href="index.html" rel="prev"><span class="pag-texto"><span class="pag-rotulo">Voltar
+              para</span>
+            <strong>Início</strong></span></a>
+        <a class="paginacao-proxima" href="campeonato.html" rel="next">
+          <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
+            <strong>Campeonato</strong>
+            <em>Calendários, pódios e regras</em></span>
+          <span class="pag-pista" aria-hidden="true"><img src="img/pistas/suzuka.svg" alt="" width="1119" height="597" loading="lazy" decoding="async"></span>
+          <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+      </div>
     </nav>
-    <footer class="rodape">
+    <footer class="rodape escuro">
       <div class="container rodape-grade">
-        <p><strong>BRL</strong>
-          Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
+        <p class="rodape-marca"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"><span>Liga de
+            automobilismo virtual em servidor online, só com pilotos humanos.</span></p>
         <ul class="rodape-links">
           <li><a href="index.html">Início</a></li>
           <li><a href="pilotos.html">Pilotos</a></li>
@@ -802,9 +947,11 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
-        <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
-          2026.</p>
-        <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        <div class="rodape-nota">
+          <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
+            2026.</p>
+          <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        </div>
       </div>
     </footer>
   </body>

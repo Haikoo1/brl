@@ -17,7 +17,12 @@
   "licenca": "Public domain (adaptado: uma cor, fundo transparente)",
   "fonte": "https://commons.wikimedia.org/wiki/File:Chevrolet_bowtie_2023.svg"
  },
-  {"arquivo": "logos/dodge.svg", "autor": "Stellantis N.V.", "licenca": "Public domain (adaptado: uma cor, fundo transparente)", "fonte": "https://commons.wikimedia.org/wiki/File:Dodge_2022_logo.svg"},
+ {
+  "arquivo": "logos/dodge.svg",
+  "autor": "Stellantis N.V.",
+  "licenca": "Public domain (adaptado: uma cor, fundo transparente)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Dodge_2022_logo.svg"
+ },
  {
   "arquivo": "logos/ford.svg",
   "autor": "Ford Motor Company",
@@ -269,5 +274,11 @@
   "autor": "a confirmar",
   "licenca": "a confirmar (adaptado: recorte, uma cor, fundo transparente)",
   "fonte": "arquivo enviado pela organização"
+ },
+ {
+  "arquivo": "Modelo 3D SuperFormula 23 (Sketchfab)",
+  "autor": "MattDoesBlender",
+  "licenca": "CC BY 4.0",
+  "fonte": "https://sketchfab.com/3d-models/superformula-23-377feadf8cdf4834adca7385731d2d51"
  }
 ]

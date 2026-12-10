@@ -7,25 +7,28 @@
     <title>Campeonato | BRL</title>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#07080B">
     <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/brl.css">
     <script src="js/main.js" defer></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
+    <header class="topo escuro">
       <div class="container barra">
-        <a class="logo" href="index.html" aria-label="BRL, página inicial">BRL</a>
+        <a class="logo" href="index.html" aria-label="BRL, página inicial"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"></a>
         <button type="button" class="nav-botao" popovertarget="menu-principal">Menu
           <i aria-hidden="true"></i></button>
         <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
-          <ul class="menu">
+          <ul class="menu menu--esq">
             <li><a href="pilotos.html">Pilotos</a></li>
             <li><a href="campeonato.html" aria-current="page">Campeonato<span class="aba-marca" aria-hidden="true"></span></a></li>
             <li><a href="downloads.html">Downloads</a></li>
+          </ul>
+          <ul class="menu menu--dir">
             <li><a href="sobre.html">Sobre</a></li>
             <li><a href="contato.html">Contato</a></li>
           </ul>
@@ -33,7 +36,7 @@
       </div>
     </header>
     <main id="conteudo" tabindex="-1">
-      <section class="cabecalho-pagina cabecalho-pagina--pista">
+      <section class="cabecalho-pagina escuro cabecalho-pagina--pista">
         <div class="container">
           <h1>Campeonato</h1>
           <p>Da nova era no Assetto Corsa aos títulos já decididos: acompanhe a liga temporada por temporada.</p>
@@ -177,13 +180,15 @@
           <ul class="marcas"><li><span class="marca marca--rfactor"><img src="img/logos/rfactor.svg" alt="" width="282" height="284"><span class="marca-nome">rFactor
                   1</span></span></li></ul>
           <ol class="podio" aria-label="Pódio da temporada 3">
-            <li class="podio-1"><div class="podio-piloto"><strong>Victor Salles</strong>
+            <li class="podio-1"><div class="podio-piloto"><strong><a href="piloto/victor-salles.html">Victor
+                    Salles</a></strong>
                 <span>JOTA AF Corsa</span>
                 <b>299 pts</b></div><div class="podio-degrau"><span aria-hidden="true">1</span></div></li>
-            <li class="podio-2"><div class="podio-piloto"><strong>Vitor Borges</strong>
+            <li class="podio-2"><div class="podio-piloto"><strong><a href="piloto/vitor-borges.html">Vitor
+                    Borges</a></strong>
                 <span>MRT (Mendonca Racing Team)</span>
                 <b>249 pts</b></div><div class="podio-degrau"><span aria-hidden="true">2</span></div></li>
-            <li class="podio-3"><div class="podio-piloto"><strong>Luiz César</strong>
+            <li class="podio-3"><div class="podio-piloto"><strong><a href="piloto/luiz-cesar.html">Luiz César</a></strong>
                 <span>Adler Works</span>
                 <b>237 pts</b></div><div class="podio-degrau"><span aria-hidden="true">3</span></div></li>
           </ol>
@@ -544,13 +549,15 @@
           </ol>
           <h3>Classificação final</h3>
           <ol class="podio" aria-label="Pódio da temporada 2">
-            <li class="podio-1"><div class="podio-piloto"><strong>Isac Nilton</strong>
+            <li class="podio-1"><div class="podio-piloto"><strong><a href="piloto/isac-nilton.html">Isac Nilton</a></strong>
                 <span>Mendonca Racing (MRT)</span>
                 <b>245 pts</b></div><div class="podio-degrau"><span aria-hidden="true">1</span></div></li>
-            <li class="podio-2"><div class="podio-piloto"><strong>Eduardo Mendonça</strong>
+            <li class="podio-2"><div class="podio-piloto"><strong><a href="piloto/eduardo-mendonca.html">Eduardo
+                    Mendonça</a></strong>
                 <span>Ravenwest Motorsport</span>
                 <b>168 pts</b></div><div class="podio-degrau"><span aria-hidden="true">2</span></div></li>
-            <li class="podio-3"><div class="podio-piloto"><strong>Ranniel Pereira</strong>
+            <li class="podio-3"><div class="podio-piloto"><strong><a href="piloto/ranniel-pereira.html">Ranniel
+                    Pereira</a></strong>
                 <span>Adler Works</span>
                 <b>165 pts</b></div><div class="podio-degrau"><span aria-hidden="true">3</span></div></li>
           </ol>
@@ -791,11 +798,14 @@
             </ol>
           </figure>
           <ol class="podio" aria-label="Pódio da temporada 1">
-            <li class="podio-1"><div class="podio-piloto"><strong>Davi Emanuel</strong>
+            <li class="podio-1"><div class="podio-piloto"><strong><a href="piloto/davi-emanuel.html">Davi
+                    Emanuel</a></strong>
                 <span>LKT-RBL Racing</span></div><div class="podio-degrau"><span aria-hidden="true">1</span></div></li>
-            <li class="podio-2"><div class="podio-piloto"><strong>Cleisson Cordeiro</strong>
+            <li class="podio-2"><div class="podio-piloto"><strong><a href="piloto/cleisson-cordeiro.html">Cleisson
+                    Cordeiro</a></strong>
                 <span>LKT-RBL Racing</span></div><div class="podio-degrau"><span aria-hidden="true">2</span></div></li>
-            <li class="podio-3"><div class="podio-piloto"><strong>Bernardo Raphael</strong>
+            <li class="podio-3"><div class="podio-piloto"><strong><a href="piloto/bernardo-raphael.html">Bernardo
+                    Raphael</a></strong>
                 <span>Stompa Top Team</span></div><div class="podio-degrau"><span aria-hidden="true">3</span></div></li>
           </ol>
           <h3 class="titulo-icone"><svg class="icone icone--calendario" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/></svg>
@@ -1019,20 +1029,23 @@
       </section>
     </main>
     <nav class="paginacao" aria-label="Página anterior e próxima">
-      <a class="paginacao-proxima" href="downloads.html" rel="next">
-        <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
-          <strong>Downloads</strong>
-          <em>Arquivos da temporada 4</em></span>
-        <span class="pag-pista" aria-hidden="true"><img src="img/pistas/fuji.svg" alt="" width="1464" height="514" loading="lazy" decoding="async"></span>
-        <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
-      </a>
-      <a class="paginacao-anterior" href="pilotos.html" rel="prev"><span>Voltar para</span>
-        <strong>Pilotos</strong></a>
+      <div class="container">
+        <a class="paginacao-anterior" href="pilotos.html" rel="prev"><span class="pag-texto"><span class="pag-rotulo">Voltar
+              para</span>
+            <strong>Pilotos</strong></span></a>
+        <a class="paginacao-proxima" href="downloads.html" rel="next">
+          <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
+            <strong>Downloads</strong>
+            <em>Arquivos da temporada 4</em></span>
+          <span class="pag-pista" aria-hidden="true"><img src="img/pistas/fuji.svg" alt="" width="1464" height="514" loading="lazy" decoding="async"></span>
+          <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+      </div>
     </nav>
-    <footer class="rodape">
+    <footer class="rodape escuro">
       <div class="container rodape-grade">
-        <p><strong>BRL</strong>
-          Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
+        <p class="rodape-marca"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"><span>Liga de
+            automobilismo virtual em servidor online, só com pilotos humanos.</span></p>
         <ul class="rodape-links">
           <li><a href="index.html">Início</a></li>
           <li><a href="pilotos.html">Pilotos</a></li>
@@ -1041,9 +1054,11 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
-        <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
-          2026.</p>
-        <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        <div class="rodape-nota">
+          <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
+            2026.</p>
+          <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        </div>
       </div>
     </footer>
   </body>

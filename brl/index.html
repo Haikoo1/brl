@@ -7,25 +7,28 @@
     <title>Início | BRL</title>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#07080B">
     <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/brl.css">
     <script src="js/main.js" defer></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
+    <header class="topo escuro">
       <div class="container barra">
-        <a class="logo" href="index.html" aria-label="BRL, página inicial" aria-current="page">BRL<span class="aba-marca" aria-hidden="true"></span></a>
+        <a class="logo" href="index.html" aria-label="BRL, página inicial" aria-current="page"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"></a>
         <button type="button" class="nav-botao" popovertarget="menu-principal">Menu
           <i aria-hidden="true"></i></button>
         <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
-          <ul class="menu">
+          <ul class="menu menu--esq">
             <li><a href="pilotos.html">Pilotos</a></li>
             <li><a href="campeonato.html">Campeonato</a></li>
             <li><a href="downloads.html">Downloads</a></li>
+          </ul>
+          <ul class="menu menu--dir">
             <li><a href="sobre.html">Sobre</a></li>
             <li><a href="contato.html">Contato</a></li>
           </ul>
@@ -33,8 +36,8 @@
       </div>
     </header>
     <main id="conteudo" tabindex="-1">
-      <section class="hero hero--foto">
-        <img class="hero-foto" src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Foto de uma pista de corrida">
+      <section class="hero escuro">
+        <div class="hero-midia"><img class="hero-foto" src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Foto de uma pista de corrida"></div>
         <div class="container hero-grade">
           <div class="hero-texto">
             <h1>Temporada 4 leva a BRL ao Assetto Corsa</h1>
@@ -44,10 +47,40 @@
               <a href="campeonato.html#temporada-4" class="botao">Ver a temporada 4</a>
               <a href="contato.html" class="botao secundario">Como entrar na liga</a>
             </div>
+            <dl class="hero-fatos">
+              <div><dt>etapas na temporada 4</dt><dd data-contar>10</dd></div>
+              <div><dt>temporadas já disputadas</dt><dd data-contar>3</dd></div>
+              <div><dt>pilotos humanos no grid</dt><dd>100%</dd></div>
+            </dl>
           </div>
+          <aside class="largada" aria-labelledby="largada-titulo">
+            <div class="largada-topo">
+              <h2 id="largada-titulo">Próxima largada</h2>
+              <span class="luzes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="largada-pista">
+              <p>Donington Park<span>Abre o calendário, traçado National</span></p>
+              <img src="img/pistas/donington-park.svg" alt="" width="1413" height="900" decoding="async">
+            </div>
+            <p class="cd-data">Largada em
+              <time datetime="2027-01-09T19:00:00-04:00">09/01/2027 às 19h</time>.</p>
+            <p class="oculto cd-resumo"></p>
+            <ul class="cd" aria-hidden="true" data-alvo="2027-01-09T19:00:00-04:00" hidden>
+              <li><span class="cd-num cd-d">--</span>
+                <span class="cd-rotulo">dias</span></li>
+              <li><span class="cd-num cd-h">--</span>
+                <span class="cd-rotulo">horas</span></li>
+              <li><span class="cd-num cd-m">--</span>
+                <span class="cd-rotulo">minutos</span></li>
+              <li><span class="cd-num cd-s">--</span>
+                <span class="cd-rotulo">segundos</span></li>
+            </ul>
+            <p class="largada-link"><a class="link-seta" href="#calendario">Ver o calendário
+                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a></p>
+          </aside>
         </div>
       </section>
-      <div class="ticker">
+      <div class="ticker escuro">
         <p class="ticker-titulo">Temporada 4</p>
         <div class="ticker-pista" tabindex="0" role="region" aria-label="Etapas da temporada 4">
           <ul class="ticker-lista">
@@ -96,306 +129,299 @@
           </ul>
         </div>
       </div>
-      <section class="contagem" aria-labelledby="contagem-titulo">
-        <div class="container">
-          <h2 id="contagem-titulo"><span class="editoria">Temporada 4</span>
-            A nova temporada vem aí</h2>
-          <p>Conheça o RSS Formula Supreme 25, o monoposto que assume o grid da liga.</p>
-          <p class="cd-aviso">Largada:
-            <strong>12/12/2026</strong></p>
-          <figure class="contagem-carro"><img src="img/carro-s4.webp" width="2000" height="667" loading="lazy" decoding="async" alt="Carro de fórmula branco, visto de lado"></figure>
-        </div>
-      </section>
-      <section class="faixa">
+      <section class="faixa" id="noticias">
         <div class="container">
           <div class="faixa-cabeca">
-            <h2>Quatro temporadas de história na pista</h2>
+            <h2>Últimas da liga</h2><a class="link-seta" href="campeonato.html">Todo o campeonato
+              <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
           </div>
-          <ol class="temporadas">
-            <li class="temporada tema-s1">
-              <ul class="marcas"><li><span class="marca marca--rfactor"><img src="img/logos/rfactor.svg" alt="" width="282" height="284"><span class="marca-nome">rFactor
-                      1</span></span></li></ul>
-              <span class="selo selo--encerrada">Encerrada</span>
-              <h3><span class="editoria">Temporada 1: NASCAR Cup Series</span>
-                Davi Emanuel abre a galeria de campeões</h3>
-              <p>A decisão em Homestead-Miami coroou o primeiro dono de um título na liga.</p>
-              <dl class="temporada-dados">
-                <div><dt>Piloto campeão</dt><dd>Davi Emanuel</dd></div>
-                <div><dt>Equipe campeã</dt><dd>LKT-RBL Racing</dd></div>
+          <div class="mural">
+            <article class="nota nota--capa">
+              <span class="nota-tipo">Temporada 4</span>
+              <img src="img/carro-s4.webp" width="2000" height="667" loading="lazy" decoding="async" alt="Carro de fórmula branco, visto de lado">
+              <h3><a href="campeonato.html#temporada-4">RSS Formula Supreme 25 assume o grid</a></h3>
+              <p>Novo simulador, novo carro e 10 etapas pela frente no Assetto Corsa.</p>
+            </article>
+            <article class="nota nota--ouro">
+              <span class="nota-tipo">Temporada 3</span>
+              <span class="nota-arte" aria-hidden="true">299</span>
+              <h3><a href="campeonato.html#temporada-3">Victor Salles fatura a ChampCar</a></h3>
+              <p>50 pontos à frente do vice, Vitor Borges.</p>
+            </article>
+            <article class="nota">
+              <span class="nota-tipo">Regulamento</span>
+              <span class="nota-arte" aria-hidden="true">30 s</span>
+              <h3><a href="campeonato.html#regulamento">Overtake liberado a partir da volta 2</a></h3>
+              <p>Na corrida, 30 s por volta, sem acumular, a até 1 s do carro da frente.</p>
+            </article>
+            <article class="nota">
+              <span class="nota-tipo">Calendário</span>
+              <span class="nota-arte" aria-hidden="true">09/01</span>
+              <h3><a href="#calendario">Donington Park recebe a abertura</a></h3>
+              <p>O calendário passa por Suzuka e termina em Okayama.</p>
+            </article>
+            <article class="nota">
+              <span class="nota-tipo">Downloads</span>
+              <span class="nota-arte" aria-hidden="true"><svg class="icone icone--download" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.500v11.500M7 10.500l5 5 5-5M4 17v2.500a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V17"/></svg></span>
+              <h3><a href="downloads.html">Mods e trackpack chegam em breve</a></h3>
+              <p>A página vai reunir regulamento, mods, trackpack, templates e skinpacks.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="resultados escuro" id="resultados" aria-labelledby="resultados-titulo">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2 id="resultados-titulo"><span class="editoria">Temporada 3 encerrada</span>
+              Como terminou a ChampCar</h2>
+            <p>Victor Salles saiu do 11º lugar na estreia da liga, pela Stompa Top Team, e chegou ao título em
+              13 etapas.</p>
+          </div>
+          <div class="resultados-grade">
+            <article class="campeao">
+              <span class="campeao-marca" aria-hidden="true">P1</span>
+              <div>
+                <img class="campeao-brasao" src="img/brasao-s3.svg" alt="" width="200" height="176">
+                <p class="campeao-titulo">Campeão da temporada 3</p>
+                <h3 class="campeao-nome"><a href="piloto/victor-salles.html"><span>Victor</span>
+                    <span>Salles</span></a></h3>
+                <p class="campeao-equipe"><span class="brasao brasao--honda" aria-hidden="true">JOTA</span>
+                  <span><a href="equipe/jota.html">JOTA AF Corsa</a></span>
+                  <span class="marca marca--rfactor"><img src="img/logos/rfactor.svg" alt="" width="282" height="284"><span class="marca-nome">rFactor
+                      1</span></span></p>
+              </div>
+              <dl class="campeao-numeros">
+                <div><dt>pontos</dt><dd data-contar>299</dd></div>
+                <div><dt>de vantagem</dt><dd data-contar>50</dd></div>
+                <div><dt>vitórias</dt><dd data-contar>4</dd></div>
+                <div><dt>pódios</dt><dd data-contar>8</dd></div>
               </dl>
-              <a class="link-seta" href="campeonato.html#temporada-1">Rever os playoffs
-                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
-            </li>
-            <li class="temporada tema-s2">
-              <ul class="marcas"><li><span class="marca marca--rfactor"><img src="img/logos/rfactor.svg" alt="" width="282" height="284"><span class="marca-nome">rFactor
-                      1</span></span></li></ul>
-              <span class="selo selo--encerrada">Encerrada</span>
-              <h3><span class="editoria">Temporada 2: Viper Festival of Speed</span>
-                Isac Nilton fica com a coroa dos Vipers</h3>
-              <p>Dois modelos de mesmo desempenho dividiram um grid único.</p>
-              <dl class="temporada-dados">
-                <div><dt>Piloto campeão</dt><dd>Isac Nilton</dd></div>
-                <div><dt>Equipe campeã</dt><dd>Mendonca Racing (MRT)</dd></div>
+              <dl class="campeao-titulos">
+                <div><dt>Equipe campeã</dt><dd><a href="equipe/adler.html">Adler Works</a>, 570 pts</dd></div>
+                <div><dt>Montadora campeã</dt><dd>Honda, 2025 pts contra 1150 da Ford</dd></div>
               </dl>
-              <a class="link-seta" href="campeonato.html#temporada-2">Rever a temporada 2
-                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
-            </li>
-            <li class="temporada tema-s3">
-              <ul class="marcas"><li><span class="marca marca--rfactor"><img src="img/logos/rfactor.svg" alt="" width="282" height="284"><span class="marca-nome">rFactor
-                      1</span></span></li></ul>
-              <span class="selo selo--encerrada">Encerrada</span>
-              <h3><span class="editoria">Temporada 3: ChampCar</span>
-                Victor Salles fatura a ChampCar</h3>
-              <p>O título veio com 299 pontos, 50 à frente do vice.</p>
-              <dl class="temporada-dados">
-                <div><dt>Piloto campeão</dt><dd>Victor Salles</dd></div>
-                <div><dt>Equipe campeã</dt><dd>Adler Works</dd></div>
-              </dl>
-              <a class="link-seta" href="campeonato.html#temporada-3">Rever a temporada 3
-                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
-            </li>
-            <li class="temporada tema-s4">
-              <ul class="marcas"><li><span class="marca marca--assetto-corsa"><img src="img/logos/assetto-corsa.svg" alt="" width="362" height="280"><span class="marca-nome">Assetto
-                      Corsa</span></span></li></ul>
-              <span class="selo selo--breve">Em breve</span>
-              <h3><span class="editoria">Temporada 4: Assetto Corsa</span>
-                Monopostos assumem o grid</h3>
-              <p>Novo simulador, novo carro e 10 etapas pela frente.</p>
-              <dl class="temporada-dados">
-                <div><dt>Carro</dt><dd>RSS Formula Supreme 25</dd></div>
-                <div><dt>Calendário</dt><dd>10 etapas</dd></div>
-              </dl>
-              <a class="link-seta" href="campeonato.html#temporada-4">Conhecer a temporada 4
-                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
-            </li>
+            </article>
+            <div class="torre-caixa">
+              <div class="torre-painel" data-aba="Pilotos">
+                <h3 class="torre-titulo">Pilotos</h3>
+                <ol class="torre">
+                  <li class="t-honda"><span class="torre-pos">1</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/victor-salles.html">Victor
+                        Salles</a>
+                      <small>AF Corsa</small></span><span class="torre-dif">líder</span><span class="torre-pts">299<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">2</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/vitor-borges.html">Vitor
+                        Borges</a>
+                      <small>MRT</small></span><span class="torre-dif">-50</span><span class="torre-pts">249<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">3</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/luiz-cesar.html">Luiz
+                        César</a>
+                      <small>Adler</small></span><span class="torre-dif">-62</span><span class="torre-pts">237<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">4</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/lucas-taraciuk.html">Lucas
+                        Taraciuk</a>
+                      <small>Adler</small></span><span class="torre-dif">-85</span><span class="torre-pts">214<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">5</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/ranniel-pereira.html">Ranniel
+                        Pereira</a>
+                      <small>RP</small></span><span class="torre-dif">-129</span><span class="torre-pts">170<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">6</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/eduardo-mendonca.html">Eduardo
+                        Mendonça</a>
+                      <small>MRT</small></span><span class="torre-dif">-142</span><span class="torre-pts">157<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">7</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/igor-barreto.html">Igor
+                        Barreto</a>
+                      <small>TitanFury</small></span><span class="torre-dif">-161</span><span class="torre-pts">138<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">8</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/miguel-coutinho.html">Miguel
+                        Coutinho</a>
+                      <small>RP</small></span><span class="torre-dif">-163</span><span class="torre-pts">136<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">9</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/theo-torres.html">Theo
+                        Torres</a>
+                      <small>MRT</small></span><span class="torre-dif">-198</span><span class="torre-pts">101<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">10</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="piloto/pedro-igor.html">Pedro
+                        Igor</a>
+                      <small>Adler</small></span><span class="torre-dif">-211</span><span class="torre-pts">88<span class="oculto">
+                        pontos</span></span></li>
+                </ol>
+                <a class="link-seta" href="campeonato.html#temporada-3">Classificação completa
+                  <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
+              </div>
+              <div class="torre-painel" data-aba="Equipes">
+                <h3 class="torre-titulo">Equipes</h3>
+                <ol class="torre">
+                  <li class="t-ford"><span class="torre-pos">1</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/adler.html">Adler
+                        Works</a>
+                      <small>Ford</small></span><span class="torre-dif">líder</span><span class="torre-pts">570<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">2</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/midnight.html">Midnight
+                        SimRacing</a>
+                      <small>Honda</small></span><span class="torre-dif">-36</span><span class="torre-pts">534<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">3</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/mrt.html">MRT
+                        (Mendonca Racing Team)</a>
+                      <small>Honda</small></span><span class="torre-dif">-41</span><span class="torre-pts">529<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">4</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/rp.html">RP
+                        Motorsports</a>
+                      <small>Ford</small></span><span class="torre-dif">-123</span><span class="torre-pts">447<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">5</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/jota.html">JOTA
+                        AF Corsa</a>
+                      <small>Honda</small></span><span class="torre-dif">-148</span><span class="torre-pts">422<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">6</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/shadow.html">Shadow
+                        Land Crew</a>
+                      <small>Honda</small></span><span class="torre-dif">-276</span><span class="torre-pts">294<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-honda"><span class="torre-pos">7</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/titan.html">TitanFury
+                        Racing</a>
+                      <small>Honda</small></span><span class="torre-dif">-324</span><span class="torre-pts">246<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">8</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/vav.html">VAV
+                        Motorsports</a>
+                      <small>Ford</small></span><span class="torre-dif">-513</span><span class="torre-pts">57<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">9</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/art.html">Amorim
+                        Racing Team (ART)</a>
+                      <small>Ford</small></span><span class="torre-dif">-525</span><span class="torre-pts">45<span class="oculto">
+                        pontos</span></span></li>
+                  <li class="t-ford"><span class="torre-pos">10</span><span class="torre-cor" aria-hidden="true"></span><span class="torre-nome"><a href="equipe/sgtv.html">SGTV
+                        Motorsport</a>
+                      <small>Ford</small></span><span class="torre-dif">-539</span><span class="torre-pts">31<span class="oculto">
+                        pontos</span></span></li>
+                </ol>
+                <a class="link-seta" href="pilotos.html#temporada-3">Ver todas as equipes
+                  <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="telemetria">
+            <div class="telemetria-topo">
+              <h3>Salles, etapa por etapa</h3>
+              <ul class="legenda" aria-hidden="true">
+                <li class="r-vitoria"><i></i>Vitória</li>
+                <li class="r-podio"><i></i>Pódio</li>
+                <li class="r-demais"><i></i>Demais posições</li>
+                <li class="r-dns"><i></i>DNS: não largou</li>
+              </ul>
+            </div>
+            <ol class="etapas" tabindex="0" aria-label="Chegada em cada etapa">
+              <li class="r-dns" style="--h:0.0%" title="St. Petersburg: DNS"><span><b class="e-pos">DNS</b>
+                  <span class="oculto">, não largou</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/st-petersburg.svg" alt="" width="862" height="878" loading="lazy" decoding="async"></span><span class="e-nome">St.
+                  Petersburg</span></li>
+              <li class="r-demais" style="--h:5.6%" title="Long Beach: P18"><span><b class="e-pos">P18</b></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/long-beach.svg" alt="" width="563" height="242" loading="lazy" decoding="async"></span><span class="e-nome">Long
+                  Beach</span></li>
+              <li class="r-podio" style="--h:94.4%" title="Jacarepaguá: P2"><span><b class="e-pos">P2</b>
+                  <span class="oculto">, pódio</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/jacarepagua.svg" alt="" width="1215" height="784" loading="lazy" decoding="async"></span><span class="e-nome">Jacarepaguá</span></li>
+              <li class="r-podio" style="--h:94.4%" title="Watkins Glen: P2"><span><b class="e-pos">P2</b>
+                  <span class="oculto">, pódio</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/watkins-glen.svg" alt="" width="2720" height="1308" loading="lazy" decoding="async"></span><span class="e-nome">Watkins
+                  Glen</span></li>
+              <li class="r-podio" style="--h:88.9%" title="Toronto: P3"><span><b class="e-pos">P3</b>
+                  <span class="oculto">, pódio</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/toronto.svg" alt="" width="1270" height="699" loading="lazy" decoding="async"></span><span class="e-nome">Toronto</span></li>
+              <li class="r-podio" style="--h:88.9%" title="Indianapolis: P3"><span><b class="e-pos">P3</b>
+                  <span class="oculto">, pódio</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/indianapolis.svg" alt="" width="1311" height="675" loading="lazy" decoding="async"></span><span class="e-nome">Indianapolis</span></li>
+              <li class="r-demais" style="--h:83.3%" title="Lausitzring: P4"><span><b class="e-pos">P4</b></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/lausitzring.svg" alt="" width="718" height="616" loading="lazy" decoding="async"></span><span class="e-nome">Lausitzring</span></li>
+              <li class="r-vitoria" style="--h:100.0%" title="Rockingham: P1"><span><b class="e-pos">P1</b>
+                  <span class="oculto">, vitória</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/rockingham.svg" alt="" width="603" height="536" loading="lazy" decoding="async"></span><span class="e-nome">Rockingham</span></li>
+              <li class="r-demais" style="--h:77.8%" title="Road America: P5"><span><b class="e-pos">P5</b></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/road-america.svg" alt="" width="1361" height="987" loading="lazy" decoding="async"></span><span class="e-nome">Road
+                  America</span></li>
+              <li class="r-vitoria" style="--h:100.0%" title="Portland: P1"><span><b class="e-pos">P1</b>
+                  <span class="oculto">, vitória</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/portland.svg" alt="" width="649" height="392" loading="lazy" decoding="async"></span><span class="e-nome">Portland</span></li>
+              <li class="r-demais" style="--h:61.1%" title="Cleveland: P8"><span><b class="e-pos">P8</b></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/cleveland.svg" alt="" width="1397" height="913" loading="lazy" decoding="async"></span><span class="e-nome">Cleveland</span></li>
+              <li class="r-vitoria" style="--h:100.0%" title="Mid Ohio: P1"><span><b class="e-pos">P1</b>
+                  <span class="oculto">, vitória</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/mid-ohio.svg" alt="" width="1409" height="746" loading="lazy" decoding="async"></span><span class="e-nome">Mid
+                  Ohio</span></li>
+              <li class="r-vitoria" style="--h:100.0%" title="Surfers Paradise: P1"><span><b class="e-pos">P1</b>
+                  <span class="oculto">, vitória</span></span>
+                <span class="e-coluna" aria-hidden="true"><i></i></span>
+                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/surfers-paradise.svg" alt="" width="1505" height="1012" loading="lazy" decoding="async"></span><span class="e-nome">Surfers
+                  Paradise</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="faixa" id="destaques">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2>Equipes em destaque</h2><a class="link-seta" href="pilotos.html">Pilotos e equipes
+              <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
+          </div>
+          <ol class="destaque-equipes">
+            <li><span class="brasao brasao--lider" aria-hidden="true">AW</span>
+              <div><h3><a href="equipe/adler.html">Adler Works</a></h3>
+                <span class="marca marca--ford"><img src="img/logos/ford.svg" alt="" width="265" height="95"><span class="marca-nome">Ford</span></span></div><div class="pontos-barra" style="--v:100.0%"><i aria-hidden="true"></i><b>570
+                  pts</b></div></li>
+            <li><span class="brasao brasao--honda" aria-hidden="true">MS</span>
+              <div><h3><a href="equipe/midnight.html">Midnight SimRacing</a></h3>
+                <span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></div><div class="pontos-barra" style="--v:93.7%"><i aria-hidden="true"></i><b>534
+                  pts</b></div></li>
+            <li><span class="brasao brasao--honda" aria-hidden="true">MRT</span>
+              <div><h3><a href="equipe/mrt.html">MRT (Mendonca Racing Team)</a></h3>
+                <span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></div><div class="pontos-barra" style="--v:92.8%"><i aria-hidden="true"></i><b>529
+                  pts</b></div></li>
+            <li><span class="brasao brasao--ford" aria-hidden="true">RP</span>
+              <div><h3><a href="equipe/rp.html">RP Motorsports</a></h3>
+                <span class="marca marca--ford"><img src="img/logos/ford.svg" alt="" width="265" height="95"><span class="marca-nome">Ford</span></span></div><div class="pontos-barra" style="--v:78.4%"><i aria-hidden="true"></i><b>447
+                  pts</b></div></li>
+            <li><span class="brasao brasao--honda" aria-hidden="true">JOTA</span>
+              <div><h3><a href="equipe/jota.html">JOTA AF Corsa</a></h3>
+                <span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></div><div class="pontos-barra" style="--v:74.0%"><i aria-hidden="true"></i><b>422
+                  pts</b></div></li>
+            <li><span class="brasao brasao--honda" aria-hidden="true">SLC</span>
+              <div><h3><a href="equipe/shadow.html">Shadow Land Crew</a></h3>
+                <span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></div><div class="pontos-barra" style="--v:51.6%"><i aria-hidden="true"></i><b>294
+                  pts</b></div></li>
+          </ol>
+          <h3>Pódio de pilotos da temporada 3</h3>
+          <ol class="podio" aria-label="Pódio da temporada 3">
+            <li class="podio-1"><div class="podio-piloto"><strong><a href="piloto/victor-salles.html">Victor
+                    Salles</a></strong>
+                <span>JOTA AF Corsa</span>
+                <b>299 pts</b></div><div class="podio-degrau"><span aria-hidden="true">1</span></div></li>
+            <li class="podio-2"><div class="podio-piloto"><strong><a href="piloto/vitor-borges.html">Vitor
+                    Borges</a></strong>
+                <span>MRT (Mendonca Racing Team)</span>
+                <b>249 pts</b></div><div class="podio-degrau"><span aria-hidden="true">2</span></div></li>
+            <li class="podio-3"><div class="podio-piloto"><strong><a href="piloto/luiz-cesar.html">Luiz César</a></strong>
+                <span>Adler Works</span>
+                <b>237 pts</b></div><div class="podio-degrau"><span aria-hidden="true">3</span></div></li>
           </ol>
         </div>
       </section>
-      <section class="faixa tema-s3 s3" aria-labelledby="s3-titulo">
-        <div class="s3-fundo" aria-hidden="true"><i></i><i></i></div>
-        <div class="container">
-          <div class="s3-heroi">
-            <img class="s3-brasao" src="img/brasao-s3.svg" alt="" width="200" height="176">
-            <h2 class="s3-titulo" id="s3-titulo">
-              <span class="s3-campeao-luz"><span class="s3-ouro">Campeão</span></span>
-              <span class="s3-edicao">Season 3</span>
-            </h2>
-            <div class="s3-ficha"><span class="marca marca--rfactor"><img src="img/logos/rfactor.svg" alt="" width="282" height="284"><span class="marca-nome">rFactor
-                  1</span></span>
-              <span>ChampCar</span>
-              <span>13 etapas</span></div>
-          </div>
-          <div class="s3-nome-faixa">
-            <h3 class="s3-nome"><span>Victor</span>
-              <span>Salles</span></h3>
-            <p>JOTA AF Corsa, campeão da ChampCar</p>
-          </div>
-          <div class="s3-conquista">
-            <h3>Salles salta do 11º lugar ao título</h3>
-            <p>Da temporada de estreia à ChampCar, Victor Salles saiu do meio do pelotão para o topo da tabela.</p>
-            <div class="s3-marcos">
-              <dl class="s3-placar">
-                <div><dt>pontos</dt>
-                  <dd>299</dd></div>
-                <div><dt>de vantagem</dt>
-                  <dd>+50</dd></div>
-              </dl>
-              <ol class="s3-salto" aria-label="Trajetória de Victor Salles">
-                <li><b>11º</b>
-                  <span>Temporada 1</span>
-                  <small>Stompa Top Team</small></li>
-                <li><b>1º</b>
-                  <span>Temporada 3</span>
-                  <small>JOTA AF Corsa</small></li>
-              </ol>
-            </div>
-          </div>
-          <div class="s3-resultados">
-            <h3>Salles, etapa por etapa</h3>
-            <ul class="s3-legenda" aria-hidden="true">
-              <li class="r-vitoria"><i></i>Vitória</li>
-              <li class="r-podio"><i></i>Pódio</li>
-              <li class="r-demais"><i></i>Demais posições</li>
-              <li class="r-dns"><i></i>DNS: não largou</li>
-            </ul>
-            <ol class="s3-etapas">
-              <li class="r-dns" style="--f:0.000;--h:0.0%"><span class="e-num">1</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/st-petersburg.svg" alt="" width="862" height="878" loading="lazy" decoding="async"></span><span class="e-nome">St.
-                  Petersburg</span>
-                <b class="e-pos">DNS</b>
-                <span class="oculto">, não largou</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-demais" style="--f:0.056;--h:5.6%"><span class="e-num">2</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/long-beach.svg" alt="" width="563" height="242" loading="lazy" decoding="async"></span><span class="e-nome">Long
-                  Beach</span>
-                <b class="e-pos">P18</b><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-podio" style="--f:0.944;--h:94.4%"><span class="e-num">3</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/jacarepagua.svg" alt="" width="1215" height="784" loading="lazy" decoding="async"></span><span class="e-nome">Jacarepaguá</span>
-                <b class="e-pos">P2</b>
-                <span class="oculto">, pódio</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-podio" style="--f:0.944;--h:94.4%"><span class="e-num">4</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/watkins-glen.svg" alt="" width="2720" height="1308" loading="lazy" decoding="async"></span><span class="e-nome">Watkins
-                  Glen</span>
-                <b class="e-pos">P2</b>
-                <span class="oculto">, pódio</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-podio" style="--f:0.889;--h:88.9%"><span class="e-num">5</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/toronto.svg" alt="" width="1270" height="699" loading="lazy" decoding="async"></span><span class="e-nome">Toronto</span>
-                <b class="e-pos">P3</b>
-                <span class="oculto">, pódio</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-podio" style="--f:0.889;--h:88.9%"><span class="e-num">6</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/indianapolis.svg" alt="" width="1311" height="675" loading="lazy" decoding="async"></span><span class="e-nome">Indianapolis</span>
-                <b class="e-pos">P3</b>
-                <span class="oculto">, pódio</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-demais" style="--f:0.833;--h:83.3%"><span class="e-num">7</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/lausitzring.svg" alt="" width="718" height="616" loading="lazy" decoding="async"></span><span class="e-nome">Lausitzring</span>
-                <b class="e-pos">P4</b><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-vitoria" style="--f:1.000;--h:100.0%"><span class="e-num">8</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/rockingham.svg" alt="" width="603" height="536" loading="lazy" decoding="async"></span><span class="e-nome">Rockingham</span>
-                <b class="e-pos">P1</b>
-                <span class="oculto">, vitória</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-demais" style="--f:0.778;--h:77.8%"><span class="e-num">9</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/road-america.svg" alt="" width="1361" height="987" loading="lazy" decoding="async"></span><span class="e-nome">Road
-                  America</span>
-                <b class="e-pos">P5</b><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-vitoria" style="--f:1.000;--h:100.0%"><span class="e-num">10</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/portland.svg" alt="" width="649" height="392" loading="lazy" decoding="async"></span><span class="e-nome">Portland</span>
-                <b class="e-pos">P1</b>
-                <span class="oculto">, vitória</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-demais" style="--f:0.611;--h:61.1%"><span class="e-num">11</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/cleveland.svg" alt="" width="1397" height="913" loading="lazy" decoding="async"></span><span class="e-nome">Cleveland</span>
-                <b class="e-pos">P8</b><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-vitoria" style="--f:1.000;--h:100.0%"><span class="e-num">12</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/mid-ohio.svg" alt="" width="1409" height="746" loading="lazy" decoding="async"></span><span class="e-nome">Mid
-                  Ohio</span>
-                <b class="e-pos">P1</b>
-                <span class="oculto">, vitória</span><span class="e-barra" aria-hidden="true"></span></li>
-              <li class="r-vitoria" style="--f:1.000;--h:100.0%"><span class="e-num">13</span>
-                <span class="e-mapa" aria-hidden="true"><img src="img/pistas/surfers-paradise.svg" alt="" width="1505" height="1012" loading="lazy" decoding="async"></span><span class="e-nome">Surfers
-                  Paradise</span>
-                <b class="e-pos">P1</b>
-                <span class="oculto">, vitória</span><span class="e-barra" aria-hidden="true"></span></li>
-            </ol>
-          </div>
-          <div class="s3-disputa">
-            <h4>A disputa pelo título</h4>
-            <ol>
-              <li class="lider"><span>Victor Salles</span>
-                <b>299
-                  <small>pts</small></b>
-                <i aria-hidden="true" style="--v:100.00%"></i></li>
-              <li><span>Vitor Borges</span>
-                <b>249
-                  <small>pts</small></b>
-                <i aria-hidden="true" style="--v:83.28%"></i></li>
-            </ol>
-          </div>
-          <ul class="s3-titulos">
-            <li><span>Equipe campeã</span>
-              <strong>Adler Works</strong>
-              <p>570 pontos, 36 a mais que a Midnight SimRacing.</p></li>
-            <li><span>Montadora campeã</span>
-              <strong><span class="marca marca--honda"><img src="img/logos/honda.svg" alt="" width="2201" height="1790"><span class="marca-nome">Honda</span></span></strong>
-              <p>2025 pontos somados, contra 1150 da Ford.</p></li>
-          </ul>
-          <div class="acoes">
-            <a href="campeonato.html#temporada-3" class="botao contorno">Ver a classificação da temporada 3</a>
-          </div>
-        </div>
-      </section>
-      <section class="faixa">
+      <section class="faixa tema-s4" id="calendario">
         <div class="container">
           <div class="faixa-cabeca">
-            <h2><span class="editoria">Números</span>
-              Grid de pilotos chega ao auge na temporada 3</h2><p>A classificação reuniu 24 nomes, a maior
-              marca da liga. Compare também o número de corridas e de equipes.</p>
+            <h2>Calendário da temporada 4</h2><p>10 etapas no Assetto Corsa. Arraste para o lado para ver
+              todas.</p>
           </div>
-          <figure class="grafico grafico--comparativo">
-            <figcaption>
-              <strong>Três temporadas em números</strong>
-              <span class="g-descricao">O tamanho de cada temporada disputada.</span>
-            </figcaption>
-            <ul class="g-metricas">
-              <li class="g-metrica"><p class="g-metrica-nome">Corridas no calendário</p>
-                <ul class="g-lista">
-                  <li class="g-item g-item--s1"><span class="g-nome">Temporada 1</span>
-                    <span class="g-valor">13</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
-                  <li class="g-item g-item--s2"><span class="g-nome">Temporada 2</span>
-                    <span class="g-valor">10</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:76.92%;--v:76.92%"></span></span></li>
-                  <li class="g-item g-item--s3"><span class="g-nome">Temporada 3</span>
-                    <span class="g-valor">13</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
-                </ul></li>
-              <li class="g-metrica"><p class="g-metrica-nome">Pilotos na classificação</p>
-                <ul class="g-lista">
-                  <li class="g-item g-item--s1"><span class="g-nome">Temporada 1</span>
-                    <span class="g-valor">22</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:91.67%;--v:91.67%"></span></span></li>
-                  <li class="g-item g-item--s2"><span class="g-nome">Temporada 2</span>
-                    <span class="g-valor">16</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:66.67%;--v:66.67%"></span></span></li>
-                  <li class="g-item g-item--s3"><span class="g-nome">Temporada 3</span>
-                    <span class="g-valor">24</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
-                </ul></li>
-              <li class="g-metrica"><p class="g-metrica-nome">Equipes na classificação</p>
-                <ul class="g-lista">
-                  <li class="g-item g-item--s1"><span class="g-nome">Temporada 1</span>
-                    <span class="g-valor">9</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:81.82%;--v:81.82%"></span></span></li>
-                  <li class="g-item g-item--s2"><span class="g-nome">Temporada 2</span>
-                    <span class="g-valor">11</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
-                  <li class="g-item g-item--s3"><span class="g-nome">Temporada 3</span>
-                    <span class="g-valor">10</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:90.91%;--v:90.91%"></span></span></li>
-                </ul></li>
-            </ul>
-          </figure>
-        </div>
-      </section>
-      <section class="faixa">
-        <div class="container">
-          <div class="faixa-cabeca">
-            <h2><span class="editoria">A liga</span>
-              Site novo concentra a vida da BRL</h2><p>Regras, calendário e pilotos saem das conversas e passam
-              a ocupar um só endereço.</p>
-          </div>
-          <div class="fluxo">
-            <div class="fluxo-antes">
-              <h3>Antes: espalhado</h3>
-              <ul>
-                <li><svg class="icone icone--mensagem" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.500h15A1.5 1.5 0 0 1 21 6v9.500a1.5 1.5 0 0 1-1.5 1.500H10l-5 4v-4h-.500A1.5 1.5 0 0 1 3 15.500V6a1.5 1.5 0 0 1 1.5-1.500z"/><path d="M7.5 9h9M7.5 12.500h6"/></svg>
-                  <strong>Regras</strong>
-                  <span>em mensagens</span></li>
-                <li><svg class="icone icone--mensagem" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.500h15A1.5 1.5 0 0 1 21 6v9.500a1.5 1.5 0 0 1-1.5 1.500H10l-5 4v-4h-.500A1.5 1.5 0 0 1 3 15.500V6a1.5 1.5 0 0 1 1.5-1.500z"/><path d="M7.5 9h9M7.5 12.500h6"/></svg>
-                  <strong>Calendário</strong>
-                  <span>em mensagens</span></li>
-                <li><svg class="icone icone--mensagem" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.500h15A1.5 1.5 0 0 1 21 6v9.500a1.5 1.5 0 0 1-1.5 1.500H10l-5 4v-4h-.500A1.5 1.5 0 0 1 3 15.500V6a1.5 1.5 0 0 1 1.5-1.500z"/><path d="M7.5 9h9M7.5 12.500h6"/></svg>
-                  <strong>Lista de pilotos</strong>
-                  <span>em mensagens</span></li>
-              </ul>
-            </div>
-            <svg class="fluxo-linhas" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M0 50 C55 50 45 150 100 150"/><path d="M0 150 H100"/><path d="M0 250 C55 250 45 150 100 150"/>
-            </svg>
-            <div class="fluxo-site">
-              <h3>Com o site: um endereço</h3>
-              <p class="fluxo-marca" aria-hidden="true">BRL</p>
-              <ul>
-                <li><svg class="icone icone--livro" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.7-5-2-8.5-1.500v14C7 18 10 18.3 12 20c2-1.7 5-2 8.5-1.500v-14C17 4 14 4.3 12 6z"/><path d="M12 6v14"/></svg>
-                  <a href="campeonato.html#temporada-4"><strong>Regras</strong>
-                    <span>Pneus e overtake da temporada 4</span></a></li>
-                <li><svg class="icone icone--calendario" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/></svg>
-                  <a href="campeonato.html"><strong>Calendário</strong>
-                    <span>Etapas das temporadas 1 a 4</span></a></li>
-                <li><svg class="icone icone--capacete" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15a9 9 0 0 1 18-1v3a2 2 0 0 1-2 2H9c-3.5 0-6-1.5-6-4z"/><path d="M21 11.5h-8a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h8"/><path d="M7 19v-2.5"/></svg>
-                  <a href="pilotos.html"><strong>Lista de pilotos</strong>
-                    <span>Equipes das temporadas 1 a 3</span></a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="faixa tema-s4">
-        <div class="container">
-          <div class="faixa-cabeca faixa-cabeca--calendario">
-            <h2>Calendário da Temporada</h2>
-            <p class="cabeca-sub">Uma temporada, vários desafios.</p>
-            <p>Confira o calendário completo da temporada e acompanhe todas as etapas da competição.</p>
-          </div>
-          <ol class="calendario calendario--mapas">
+          <ol class="calendario calendario--mapas calendario--trilho" tabindex="0" aria-label="Etapas em ordem">
             <li><span class="cal-etapa">PS</span>
               <span class="cal-pista">Donington Park</span>
               <span class="cal-layout">National</span>
@@ -439,6 +465,132 @@
           </ol>
         </div>
       </section>
+      <section class="faixa" id="garagem">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2>Na garagem</h2><p>Gire o modelo 3D arrastando, e aproxime com a roda do mouse ou dois dedos. O
+              modelo é ilustrativo, um Super Formula.</p>
+          </div>
+          <div class="garagem-grade">
+            <div>
+              <div class="visor3d" data-modelo="377feadf8cdf4834adca7385731d2d51">
+                <img src="img/carro-s4.webp" width="2000" height="667" loading="lazy" decoding="async" alt="">
+                <a class="botao visor3d-abrir" href="https://sketchfab.com/3d-models/superformula-23-377feadf8cdf4834adca7385731d2d51" rel="noopener">Abrir
+                  o visualizador 3D</a>
+                <p class="visor3d-aviso">Ao abrir, o visualizador do Sketchfab é carregado.</p>
+              </div>
+              <p class="visor3d-credito">Modelo "SuperFormula 23", de MattDoesBlender, licença
+                <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, publicado
+                no
+                <a href="https://sketchfab.com/3d-models/superformula-23-377feadf8cdf4834adca7385731d2d51" rel="noopener">Sketchfab</a>.</p>
+            </div>
+            <dl class="ficha">
+              <div><dt>Carro oficial</dt><dd>RSS Formula Supreme 25</dd></div>
+              <div><dt>Simulador</dt><dd><span class="marca marca--assetto-corsa"><img src="img/logos/assetto-corsa.svg" alt="" width="362" height="280"><span class="marca-nome">Assetto
+                      Corsa</span></span></dd></div>
+              <div><dt>Pneus</dt><dd>Soft, Hard e Wet</dd></div>
+              <div><dt>Overtake</dt><dd>30 s por volta</dd></div>
+              <div><dt>Grid</dt><dd>Só pilotos humanos</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section class="faixa" id="historia">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2>Quatro temporadas de história na pista</h2><p>O grid chegou a 24 pilotos na temporada 3, a
+              maior marca da liga.</p>
+          </div>
+          <ol class="temporadas">
+            <li class="temporada tema-s1">
+              <span class="temporada-num" aria-hidden="true">1</span>
+              <span class="selo">Encerrada</span>
+              <h3>Davi Emanuel abre a galeria de campeões</h3>
+              <p>Temporada 1, NASCAR Cup Series. A LKT-RBL Racing levou o título de equipes.</p>
+              <a class="link-seta" href="campeonato.html#temporada-1">Ver a temporada 1
+                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
+            </li>
+            <li class="temporada tema-s2">
+              <span class="temporada-num" aria-hidden="true">2</span>
+              <span class="selo">Encerrada</span>
+              <h3>Isac Nilton fica com a coroa dos Vipers</h3>
+              <p>Temporada 2, Viper Festival of Speed. A Mendonca Racing (MRT) levou o título de equipes.</p>
+              <a class="link-seta" href="campeonato.html#temporada-2">Ver a temporada 2
+                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
+            </li>
+            <li class="temporada tema-s3">
+              <span class="temporada-num" aria-hidden="true">3</span>
+              <span class="selo">Encerrada</span>
+              <h3>Victor Salles fatura a ChampCar</h3>
+              <p>Temporada 3, ChampCar. A Adler Works levou o título de equipes.</p>
+              <a class="link-seta" href="campeonato.html#temporada-3">Ver a temporada 3
+                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
+            </li>
+            <li class="temporada temporada--atual tema-s4">
+              <span class="temporada-num" aria-hidden="true">4</span>
+              <span class="selo selo--breve">Em breve</span>
+              <h3>Monopostos assumem o grid</h3>
+              <p>Temporada 4, Assetto Corsa. 10 etapas com o RSS Formula Supreme 25.</p>
+              <a class="link-seta" href="campeonato.html#temporada-4">Ver a temporada 4
+                <svg class="icone icone--seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a>
+            </li>
+          </ol>
+          <figure class="grafico grafico--comparativo">
+            <figcaption>
+              <strong>Três temporadas em números</strong>
+              <span class="g-descricao">O tamanho de cada temporada disputada.</span>
+            </figcaption>
+            <ul class="g-metricas">
+              <li class="g-metrica"><p class="g-metrica-nome">Corridas no calendário</p>
+                <ul class="g-lista">
+                  <li class="g-item g-item--s1"><span class="g-nome">Temporada 1</span>
+                    <span class="g-valor">13</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
+                  <li class="g-item g-item--s2"><span class="g-nome">Temporada 2</span>
+                    <span class="g-valor">10</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:76.92%;--v:76.92%"></span></span></li>
+                  <li class="g-item g-item--s3"><span class="g-nome">Temporada 3</span>
+                    <span class="g-valor">13</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
+                </ul></li>
+              <li class="g-metrica"><p class="g-metrica-nome">Pilotos na classificação</p>
+                <ul class="g-lista">
+                  <li class="g-item g-item--s1"><span class="g-nome">Temporada 1</span>
+                    <span class="g-valor">22</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:91.67%;--v:91.67%"></span></span></li>
+                  <li class="g-item g-item--s2"><span class="g-nome">Temporada 2</span>
+                    <span class="g-valor">16</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:66.67%;--v:66.67%"></span></span></li>
+                  <li class="g-item g-item--s3"><span class="g-nome">Temporada 3</span>
+                    <span class="g-valor">24</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
+                </ul></li>
+              <li class="g-metrica"><p class="g-metrica-nome">Equipes na classificação</p>
+                <ul class="g-lista">
+                  <li class="g-item g-item--s1"><span class="g-nome">Temporada 1</span>
+                    <span class="g-valor">9</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:81.82%;--v:81.82%"></span></span></li>
+                  <li class="g-item g-item--s2"><span class="g-nome">Temporada 2</span>
+                    <span class="g-valor">11</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:100.00%;--v:100.00%"></span></span></li>
+                  <li class="g-item g-item--s3"><span class="g-nome">Temporada 3</span>
+                    <span class="g-valor">10</span><span class="g-barra" aria-hidden="true"><span class="g-preenchimento" style="width:90.91%;--v:90.91%"></span></span></li>
+                </ul></li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+      <section class="faixa">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2>A liga em um só endereço</h2><p>Regras, calendário e pilotos saíram das conversas em mensagens
+              e passaram a morar aqui.</p>
+          </div>
+          <ul class="atalhos">
+            <li><a href="campeonato.html#regulamento"><svg class="icone icone--livro" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.7-5-2-8.5-1.500v14C7 18 10 18.3 12 20c2-1.7 5-2 8.5-1.500v-14C17 4 14 4.3 12 6z"/><path d="M12 6v14"/></svg>
+                <strong>Regras</strong>
+                <span>Pneus e overtake da temporada 4</span></a></li>
+            <li><a href="campeonato.html"><svg class="icone icone--calendario" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/></svg>
+                <strong>Calendário</strong>
+                <span>Etapas das temporadas 1 a 4</span></a></li>
+            <li><a href="pilotos.html"><svg class="icone icone--capacete" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15a9 9 0 0 1 18-1v3a2 2 0 0 1-2 2H9c-3.5 0-6-1.5-6-4z"/><path d="M21 11.5h-8a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h8"/><path d="M7 19v-2.5"/></svg>
+                <strong>Pilotos</strong>
+                <span>Perfis e equipes das temporadas 1 a 3</span></a></li>
+          </ul>
+        </div>
+      </section>
       <section class="chamada tema-s4">
         <div class="container">
           <h2>Seu lugar pode ser no grid</h2>
@@ -451,20 +603,23 @@
       </section>
     </main>
     <nav class="paginacao" aria-label="Página anterior e próxima">
-      <a class="paginacao-proxima" href="pilotos.html" rel="next">
-        <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
-          <strong>Pilotos</strong>
-          <em>Equipes e line-ups</em></span>
-        <span class="pag-pista" aria-hidden="true"><img src="img/pistas/laguna-seca.svg" alt="" width="1042" height="1022" loading="lazy" decoding="async"></span>
-        <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
-      </a>
-      <a class="paginacao-anterior" href="contato.html" rel="prev"><span>Voltar para</span>
-        <strong>Contato</strong></a>
+      <div class="container">
+        <a class="paginacao-anterior" href="contato.html" rel="prev"><span class="pag-texto"><span class="pag-rotulo">Voltar
+              para</span>
+            <strong>Contato</strong></span></a>
+        <a class="paginacao-proxima" href="pilotos.html" rel="next">
+          <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
+            <strong>Pilotos</strong>
+            <em>Equipes e line-ups</em></span>
+          <span class="pag-pista" aria-hidden="true"><img src="img/pistas/laguna-seca.svg" alt="" width="1042" height="1022" loading="lazy" decoding="async"></span>
+          <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+      </div>
     </nav>
-    <footer class="rodape">
+    <footer class="rodape escuro">
       <div class="container rodape-grade">
-        <p><strong>BRL</strong>
-          Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
+        <p class="rodape-marca"><img src="img/brl-logo.png" alt="BRL" width="4101" height="841"><span>Liga de
+            automobilismo virtual em servidor online, só com pilotos humanos.</span></p>
         <ul class="rodape-links">
           <li><a href="index.html">Início</a></li>
           <li><a href="pilotos.html">Pilotos</a></li>
@@ -473,9 +628,11 @@
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
-        <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
-          2026.</p>
-        <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        <div class="rodape-nota">
+          <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
+            2026.</p>
+          <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
+        </div>
       </div>
     </footer>
   </body>
